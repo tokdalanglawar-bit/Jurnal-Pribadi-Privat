@@ -1,0 +1,2722 @@
+<!DOCTYPE html>
+<html lang="id" class="antialiased">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>My Life Journal — Dokumentasi & Refleksi Perjalanan Hidup</title>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            apple: {
+              bg: '#F5F5F7',
+              card: '#FFFFFF',
+              text: '#1D1D1F',
+              muted: '#6E6E73',
+              blue: '#0071E3',
+              darkBg: '#000000',
+              darkCard: '#1C1C1E',
+              darkElevated: '#2C2C2E',
+              darkText: '#F5F5F7',
+              darkBlue: '#0A84FF'
+            }
+          },
+          boxShadow: {
+            'apple': '0 4px 20px -2px rgba(0, 0, 0, 0.04), 0 1px 4px -1px rgba(0, 0, 0, 0.02)',
+            'apple-lg': '0 12px 32px -4px rgba(0, 0, 0, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.03)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* Custom Scrollbar & Smooth Transitions */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(110, 110, 115, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(110, 110, 115, 0.45);
+    }
+    .glass-bar {
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-view {
+      animation: fadeSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#F5F5F7] text-[#1D1D1F] dark:bg-[#000000] dark:text-[#F5F5F7] transition-colors duration-200 selection:bg-[#0071E3] selection:text-white">
+
+  <!-- ==================== DESKTOP SIDEBAR ==================== -->
+  <aside class="hidden lg:flex lg:flex-col lg:w-[268px] lg:fixed lg:inset-y-0 lg:left-0 bg-white/85 dark:bg-[#1C1C1E]/90 glass-bar border-r border-black/[0.06] dark:border-white/[0.08] z-30">
+    <!-- Brand Logo -->
+    <div class="px-6 pt-6 pb-4 flex items-center justify-between">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('dashboard')">
+        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#0071E3] to-[#409CFF] flex items-center justify-center text-white shadow-sm">
+          <i data-lucide="book-open" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="font-semibold text-[16px] tracking-tight leading-tight">My Life Journal</h1>
+          <p class="text-[11px] text-[#6E6E73] dark:text-[#98989D]">Personal Archive</p>
+        </div>
+      </div>
+      <button onclick="toggleDarkMode()" title="Ubah Tema" class="p-2 rounded-xl text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#98989D] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.08] transition">
+        <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+      </button>
+    </div>
+
+    <!-- Active Year & Global Search Trigger -->
+    <div class="px-4 pb-4 space-y-2.5">
+      <button onclick="openSearchModal()" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[#6E6E73] dark:text-[#98989D] hover:ring-1 hover:ring-[#0071E3]/40 transition text-[13px]">
+        <span class="flex items-center gap-2.5">
+          <i data-lucide="search" class="w-4 h-4"></i>
+          <span>Cari catatan...</span>
+        </span>
+        <kbd class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-white dark:bg-[#1C1C1E] border border-black/5 dark:border-white/10">⌘K</kbd>
+      </button>
+
+      <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-[#F5F5F7]/70 dark:bg-[#2C2C2E]/60 border border-black/[0.04] dark:border-white/[0.06]">
+        <span class="text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D]">Tahun Aktif</span>
+        <select id="desktopYearSelect" onchange="setActiveYear(parseInt(this.value))" class="bg-transparent text-[13px] font-semibold text-[#0071E3] dark:text-[#0A84FF] focus:outline-none cursor-pointer">
+        </select>
+      </div>
+    </div>
+
+    <!-- Primary Navigation -->
+    <nav id="desktopNav" class="flex-1 px-3 space-y-1 overflow-y-auto">
+      <!-- Rendered via JS -->
+    </nav>
+
+    <!-- Quick Today CTA -->
+    <div class="p-4 border-t border-black/[0.05] dark:border-white/[0.06]">
+      <button onclick="openDailyDetail(getWIBDateString())" class="w-full py-2.5 px-4 rounded-xl bg-[#0071E3] hover:bg-[#0062C4] dark:bg-[#0A84FF] dark:hover:bg-[#0071E3] text-white font-medium text-[13px] shadow-sm flex items-center justify-center gap-2 transition active:scale-[0.99]">
+        <i data-lucide="pen-line" class="w-4 h-4"></i>
+        <span>Tulis Jurnal Hari Ini</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== MOBILE TOP HEADER ==================== -->
+  <header class="lg:hidden sticky top-0 z-30 bg-white/80 dark:bg-[#1C1C1E]/85 glass-bar border-b border-black/[0.06] dark:border-white/[0.08] px-4 h-14 flex items-center justify-between">
+    <div class="flex items-center gap-2.5" onclick="navigateTo('dashboard')">
+      <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#0071E3] to-[#409CFF] flex items-center justify-center text-white">
+        <i data-lucide="book-open" class="w-4 h-4"></i>
+      </div>
+      <span class="font-semibold text-[15px] tracking-tight">My Life Journal</span>
+    </div>
+
+    <div class="flex items-center gap-1.5">
+      <select id="mobileYearSelect" onchange="setActiveYear(parseInt(this.value))" aria-label="Pilih Tahun" class="px-2.5 py-1.5 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[12px] font-semibold text-[#0071E3] dark:text-[#0A84FF] focus:outline-none">
+      </select>
+      <button onclick="openSearchModal()" aria-label="Pencarian Global" class="p-2 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7]">
+        <i data-lucide="search" class="w-4 h-4"></i>
+      </button>
+      <button onclick="toggleDarkMode()" aria-label="Tema Gelap" class="p-2 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7]">
+        <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="lg:pl-[268px] min-h-screen pb-24 lg:pb-12">
+    <div id="appContent" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 lg:pt-8">
+      <!-- Dynamic View Injected Here -->
+    </div>
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/88 dark:bg-[#1C1C1E]/90 glass-bar border-t border-black/[0.06] dark:border-white/[0.08] px-2 pt-1.5 pb-2 safe-area-pb">
+    <div class="grid grid-cols-5 items-center max-w-md mx-auto">
+      <button onclick="navigateTo('dashboard')" data-mobile-nav="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center py-1 gap-0.5 text-[10px] font-medium text-[#6E6E73] dark:text-[#98989D]">
+        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+        <span>Home</span>
+      </button>
+      <button onclick="navigateTo('calendar')" data-mobile-nav="calendar" class="mobile-nav-btn flex flex-col items-center justify-center py-1 gap-0.5 text-[10px] font-medium text-[#6E6E73] dark:text-[#98989D]">
+        <i data-lucide="calendar" class="w-5 h-5"></i>
+        <span>Kalender</span>
+      </button>
+      <div class="flex justify-center -mt-5">
+        <button onclick="openDailyDetail(getWIBDateString())" aria-label="Tulis Jurnal Hari Ini" class="w-12 h-12 rounded-2xl bg-[#0071E3] dark:bg-[#0A84FF] text-white shadow-apple-lg flex items-center justify-center active:scale-95 transition">
+          <i data-lucide="plus" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <button onclick="navigateTo('timeline')" data-mobile-nav="timeline" class="mobile-nav-btn flex flex-col items-center justify-center py-1 gap-0.5 text-[10px] font-medium text-[#6E6E73] dark:text-[#98989D]">
+        <i data-lucide="clock" class="w-5 h-5"></i>
+        <span>Timeline</span>
+      </button>
+      <button onclick="toggleMobileMoreDrawer()" data-mobile-nav="more" class="mobile-nav-btn flex flex-col items-center justify-center py-1 gap-0.5 text-[10px] font-medium text-[#6E6E73] dark:text-[#98989D]">
+        <i data-lucide="grid" class="w-5 h-5"></i>
+        <span>Lainnya</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MOBILE "LAINNYA" DRAWER ==================== -->
+  <div id="mobileMoreDrawer" class="hidden fixed inset-0 z-40 lg:hidden">
+    <div class="fixed inset-0 bg-black/40 backdrop-blur-xs" onclick="toggleMobileMoreDrawer()"></div>
+    <div class="fixed bottom-0 inset-x-0 bg-white dark:bg-[#1C1C1E] rounded-t-3xl p-5 pb-8 shadow-2xl border-t border-black/5 dark:border-white/10 animate-view">
+      <div class="w-10 h-1 rounded-full bg-gray-300 dark:bg-gray-700 mx-auto mb-4"></div>
+      <h3 class="text-xs font-semibold uppercase tracking-wider text-[#6E6E73] dark:text-[#98989D] px-2 mb-3">Menu Lengkap</h3>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="navigateTo('achievements'); toggleMobileMoreDrawer()" class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-left">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+            <i data-lucide="trophy" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <div class="text-[13px] font-semibold">Achievements</div>
+            <div class="text-[11px] text-[#6E6E73] dark:text-[#98989D]">Pencapaian</div>
+          </div>
+        </button>
+        <button onclick="navigateTo('analytics'); toggleMobileMoreDrawer()" class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-left">
+          <div class="w-9 h-9 rounded-xl bg-blue-500/15 text-[#0071E3] dark:text-[#0A84FF] flex items-center justify-center">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <div class="text-[13px] font-semibold">Analytics</div>
+            <div class="text-[11px] text-[#6E6E73] dark:text-[#98989D]">Statistik Hidup</div>
+          </div>
+        </button>
+        <button onclick="navigateTo('archive'); toggleMobileMoreDrawer()" class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-left">
+          <div class="w-9 h-9 rounded-xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+            <i data-lucide="archive" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <div class="text-[13px] font-semibold">Yearly Archive</div>
+            <div class="text-[11px] text-[#6E6E73] dark:text-[#98989D]">Arsip & Refleksi</div>
+          </div>
+        </button>
+        <button onclick="navigateTo('settings'); toggleMobileMoreDrawer()" class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-left">
+          <div class="w-9 h-9 rounded-xl bg-gray-500/15 text-gray-700 dark:text-gray-300 flex items-center justify-center">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <div class="text-[13px] font-semibold">Settings</div>
+            <div class="text-[11px] text-[#6E6E73] dark:text-[#98989D]">Backup & Data</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GLOBAL SEARCH MODAL ==================== -->
+  <div id="searchModal" class="hidden fixed inset-0 z-50 overflow-y-auto p-4 sm:p-6 lg:pt-16">
+    <div class="fixed inset-0 bg-black/45 backdrop-blur-xs" onclick="closeSearchModal()"></div>
+    <div class="relative max-w-2xl mx-auto bg-white dark:bg-[#1C1C1E] rounded-3xl shadow-2xl border border-black/10 dark:border-white/10 overflow-hidden animate-view">
+      <!-- Search Input Bar -->
+      <div class="flex items-center px-4 sm:px-5 py-3.5 border-b border-black/[0.06] dark:border-white/[0.08] gap-3">
+        <i data-lucide="search" class="w-5 h-5 text-[#0071E3] dark:text-[#0A84FF] shrink-0"></i>
+        <input id="globalSearchInput" type="text" oninput="runGlobalSearch()" placeholder="Cari kegiatan, pelajaran, hal baik, tantangan, catatan bebas, atau pencapaian..." class="w-full bg-transparent text-[14px] sm:text-[15px] focus:outline-none placeholder-[#6E6E73]" />
+        <button onclick="closeSearchModal()" class="p-1.5 rounded-xl text-[#6E6E73] hover:bg-black/5 dark:hover:bg-white/10">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Search Filters -->
+      <div class="px-4 sm:px-5 py-2.5 bg-[#F5F5F7]/70 dark:bg-[#2C2C2E]/50 border-b border-black/[0.05] dark:border-white/[0.06] flex flex-wrap gap-2">
+        <select id="searchFilterCategory" onchange="runGlobalSearch()" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#1C1C1E] text-[12px] border border-black/5 dark:border-white/10 focus:outline-none">
+          <option value="all">Semua Kategori</option>
+          <option value="activities">Daily Activities</option>
+          <option value="lessons">Lessons Learned</option>
+          <option value="good">Good Things</option>
+          <option value="bad">Bad Things & Challenges</option>
+          <option value="freeNotes">Daily Free Notes</option>
+          <option value="achievements">Achievements</option>
+        </select>
+        <select id="searchFilterYear" onchange="runGlobalSearch()" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#1C1C1E] text-[12px] border border-black/5 dark:border-white/10 focus:outline-none">
+          <option value="all">Semua Tahun</option>
+        </select>
+        <select id="searchFilterMonth" onchange="runGlobalSearch()" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#1C1C1E] text-[12px] border border-black/5 dark:border-white/10 focus:outline-none">
+          <option value="all">Semua Bulan</option>
+        </select>
+        <input id="searchFilterDate" type="date" onchange="runGlobalSearch()" class="px-2.5 py-1 rounded-xl bg-white dark:bg-[#1C1C1E] text-[12px] border border-black/5 dark:border-white/10 focus:outline-none" />
+      </div>
+
+      <!-- Search Results -->
+      <div id="globalSearchResults" class="max-h-[60vh] overflow-y-auto p-3 sm:p-4 space-y-2">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GENERIC MODAL (ENTRY / ACHIEVEMENT / REFLECTION / CONFIRM) ==================== -->
+  <div id="appModal" class="hidden fixed inset-0 z-50 overflow-y-auto p-4 flex items-center justify-center">
+    <div class="fixed inset-0 bg-black/45 backdrop-blur-xs" onclick="closeAppModal()"></div>
+    <div id="appModalCard" class="relative w-full max-w-lg bg-white dark:bg-[#1C1C1E] rounded-3xl shadow-2xl border border-black/10 dark:border-white/10 p-5 sm:p-6 animate-view">
+      <!-- Dynamic Modal Body -->
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS & STORAGE SCHEMA
+    // =========================================================================
+    const STORAGE_KEY = 'mylifejournal_v1';
+    const THEME_KEY = 'mylifejournal_theme';
+
+    const MONTHS_ID = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+    const MONTHS_SHORT_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const DAYS_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const WEEKDAYS_MON_FIRST = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+
+    const CATEGORY_META = {
+      activities: {
+        key: 'activities',
+        label: 'Daily Activities',
+        short: 'Aktivitas',
+        icon: 'check-circle-2',
+        color: '#0071E3',
+        badgeBg: 'bg-blue-500/10 text-[#0071E3] dark:text-[#0A84FF]',
+        dot: 'bg-[#0071E3]'
+      },
+      lessons: {
+        key: 'lessons',
+        label: 'Lessons Learned',
+        short: 'Pembelajaran',
+        icon: 'lightbulb',
+        color: '#AF52DE',
+        badgeBg: 'bg-purple-500/10 text-purple-600 dark:text-purple-400',
+        dot: 'bg-purple-500'
+      },
+      good: {
+        key: 'good',
+        label: 'Good Things',
+        short: 'Hal Baik',
+        icon: 'sparkles',
+        color: '#34C759',
+        badgeBg: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+        dot: 'bg-emerald-500'
+      },
+      bad: {
+        key: 'bad',
+        label: 'Bad Things & Challenges',
+        short: 'Tantangan',
+        icon: 'shield-alert',
+        color: '#FF9500',
+        badgeBg: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
+        dot: 'bg-amber-500'
+      },
+      freeNotes: {
+        key: 'freeNotes',
+        label: 'Daily Free Notes',
+        short: 'Catatan Bebas',
+        icon: 'file-text',
+        color: '#8E8E93',
+        badgeBg: 'bg-gray-500/10 text-gray-700 dark:text-gray-300',
+        dot: 'bg-gray-500'
+      }
+    };
+
+    const LESSON_CATEGORIES = ['Karier', 'Finansial', 'Diri Sendiri', 'Akademik', 'Relasi', 'Kesehatan', 'Lainnya'];
+    const ACHIEVEMENT_CATEGORIES = ['Personal Growth', 'Education', 'Career', 'Financial', 'Health & Fitness', 'Social', 'Other'];
+    const ACHIEVEMENT_TIERS = ['Langkah Kecil', 'Pencapaian Utama', 'Terobosan Besar'];
+
+    // =========================================================================
+    // 2. STRICT ASIA/JAKARTA (WIB) DATE & TIME UTILITIES
+    // =========================================================================
+    function getWIBParts(dateObj = new Date()) {
+      const formatter = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Jakarta',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+      const parts = formatter.formatToParts(dateObj);
+      const map = {};
+      parts.forEach(p => { map[p.type] = p.value; });
+      return {
+        year: parseInt(map.year, 10),
+        month: parseInt(map.month, 10), // 1..12
+        day: parseInt(map.day, 10),     // 1..31
+        hour: parseInt(map.hour === '24' ? '0' : map.hour, 10),
+        minute: map.minute,
+        second: map.second,
+        dateStr: `${map.year}-${map.month}-${map.day}`,
+        timeStr: `${map.hour === '24' ? '00' : map.hour}:${map.minute}`
+      };
+    }
+
+    function getWIBDateString() {
+      return getWIBParts().dateStr;
+    }
+
+    function getWIBGreeting() {
+      const h = getWIBParts().hour;
+      if (h >= 4 && h < 11) return 'Selamat Pagi';
+      if (h >= 11 && h < 15) return 'Selamat Siang';
+      if (h >= 15 && h < 18) return 'Selamat Sore';
+      return 'Selamat Malam';
+    }
+
+    // Format YYYY-MM-DD -> "03 Desember 2026"
+    function formatDateID(dateStr) {
+      if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr || '';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return `${String(d).padStart(2, '0')} ${MONTHS_ID[m - 1]} ${y}`;
+    }
+
+    // Format YYYY-MM-DD -> "Kamis, 03 Desember 2026"
+    function formatFullDateWithDayID(dateStr) {
+      if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr || '';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const utcDate = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+      const dayName = DAYS_ID[utcDate.getUTCDay()];
+      return `${dayName}, ${String(d).padStart(2, '0')} ${MONTHS_ID[m - 1]} ${y}`;
+    }
+
+    function addDaysToDateStr(dateStr, delta) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + delta, 12, 0, 0));
+      return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+    }
+
+    function generateId(prefix = 'item') {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+    }
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // 3. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    function createDefaultState() {
+      const currentYear = getWIBParts().year;
+      return {
+        schemaVersion: 1,
+        updatedAt: new Date().toISOString(),
+        years: [currentYear - 1, currentYear, currentYear + 1],
+        days: {}, // { "YYYY-MM-DD": { activities: [], lessons: [], good: [], bad: [], freeNote: "", freeNoteUpdatedAt: "" } }
+        achievements: [], // [{ id, title, description, date, category, tier, createdAt }]
+        monthlyReflections: {} // { "YYYY-MM": { highlight, lesson, gratitude, nextFocus, updatedAt } }
+      };
+    }
+
+    function loadJournalData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object' || !parsed.days) {
+          return createDefaultState();
+        }
+        const base = createDefaultState();
+        return {
+          ...base,
+          ...parsed,
+          years: Array.from(new Set([...(parsed.years || []), ...base.years])).sort((a, b) => a - b)
+        };
+      } catch (err) {
+        console.error('Gagal membaca LocalStorage:', err);
+        return createDefaultState();
+      }
+    }
+
+    let journalData = loadJournalData();
+
+    function saveJournalData(silent = false) {
+      try {
+        journalData.updatedAt = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(journalData));
+        if (!silent) showToast('Perubahan tersimpan');
+      } catch (err) {
+        showToast('Gagal menyimpan ke Local Storage (penuh)', 'error');
+      }
+    }
+
+    function ensureDayRecord(dateStr) {
+      if (!journalData.days[dateStr]) {
+        journalData.days[dateStr] = {
+          activities: [],
+          lessons: [],
+          good: [],
+          bad: [],
+          freeNote: '',
+          freeNoteUpdatedAt: ''
+        };
+      }
+      const yr = parseInt(dateStr.split('-')[0], 10);
+      if (!isNaN(yr) && !journalData.years.includes(yr)) {
+        journalData.years.push(yr);
+        journalData.years.sort((a, b) => a - b);
+        populateYearSelectors();
+      }
+      return journalData.days[dateStr];
+    }
+
+    // UI Navigation & View State
+    const wibNow = getWIBParts();
+    let uiState = {
+      currentView: 'dashboard', // dashboard | daily | calendar | timeline | achievements | analytics | archive | settings
+      activeYear: wibNow.year,
+      selectedDate: wibNow.dateStr,
+      dailyActiveTab: 'all', // all | activities | lessons | good | bad | freeNotes
+      calendarMonth: wibNow.month - 1, // 0..11
+      calendarYear: wibNow.year,
+      timelineSearch: '',
+      timelineCategory: 'all',
+      timelineMonth: 'all',
+      timelineYear: 'all',
+      achievementCategory: 'all',
+      achievementYear: 'all',
+      achievementViewMode: 'grid' // grid | list
+    };
+
+    let activeCharts = [];
+    let freeNoteAutosaveTimer = null;
+
+    // =========================================================================
+    // 4. THEME, TOASTS, & NAVIGATION SHELL
+    // =========================================================================
+    function initTheme() {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      lucide.createIcons();
+      if (uiState.currentView === 'analytics') {
+        renderAnalyticsCharts();
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const iconName = type === 'error' ? 'alert-circle' : 'check-circle-2';
+      const iconColor = type === 'error' ? 'text-red-500' : 'text-emerald-500';
+      el.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-white/95 dark:bg-[#2C2C2E]/95 glass-bar shadow-apple-lg border border-black/[0.06] dark:border-white/[0.1] text-[13px] font-medium animate-view';
+      el.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 ${iconColor} shrink-0"></i><span>${escapeHTML(message)}</span>`;
+      container.appendChild(el);
+      lucide.createIcons();
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        el.style.transition = 'all 0.2s ease';
+        setTimeout(() => el.remove(), 220);
+      }, 2400);
+    }
+
+    function populateYearSelectors() {
+      const allYears = Array.from(new Set([
+        ...journalData.years,
+        ...Object.keys(journalData.days).map(d => parseInt(d.split('-')[0], 10)),
+        ...journalData.achievements.map(a => parseInt((a.date || '').split('-')[0], 10))
+      ].filter(y => !isNaN(y)))).sort((a, b) => b - a);
+
+      journalData.years = [...allYears].sort((a, b) => a - b);
+
+      const optionsHtml = allYears.map(y => `<option value="${y}" ${y === uiState.activeYear ? 'selected' : ''}>${y}</option>`).join('');
+      const dSel = document.getElementById('desktopYearSelect');
+      const mSel = document.getElementById('mobileYearSelect');
+      if (dSel) dSel.innerHTML = optionsHtml;
+      if (mSel) mSel.innerHTML = optionsHtml;
+    }
+
+    function setActiveYear(year) {
+      uiState.activeYear = year;
+      uiState.calendarYear = year;
+      populateYearSelectors();
+      renderCurrentView();
+    }
+
+    function renderNavigation() {
+      const navItems = [
+        { id: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard' },
+        { id: 'calendar', label: 'Calendar', icon: 'calendar' },
+        { id: 'timeline', label: 'Timeline', icon: 'clock' },
+        { id: 'achievements', label: 'Achievements', icon: 'trophy' },
+        { id: 'analytics', label: 'Analytics', icon: 'bar-chart-3' },
+        { id: 'archive', label: 'Yearly Archive', icon: 'archive' },
+        { id: 'settings', label: 'Settings', icon: 'settings' }
+      ];
+
+      const desktopNav = document.getElementById('desktopNav');
+      desktopNav.innerHTML = navItems.map(item => {
+        const isActive = uiState.currentView === item.id || (item.id === 'calendar' && uiState.currentView === 'daily');
+        return `
+          <button onclick="navigateTo('${item.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium transition ${
+            isActive
+              ? 'bg-[#0071E3] dark:bg-[#0A84FF] text-white shadow-xs'
+              : 'text-[#6E6E73] dark:text-[#98989D] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:text-[#1D1D1F] dark:hover:text-white'
+          }">
+            <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>
+            <span>${item.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const target = btn.getAttribute('data-mobile-nav');
+        const isMoreActive = ['achievements', 'analytics', 'archive', 'settings'].includes(uiState.currentView);
+        const active = target === uiState.currentView || (target === 'more' && isMoreActive);
+        btn.classList.toggle('text-[#0071E3]', active);
+        btn.classList.toggle('dark:text-[#0A84FF]', active);
+        btn.classList.toggle('text-[#6E6E73]', !active);
+        btn.classList.toggle('dark:text-[#98989D]', !active);
+      });
+    }
+
+    function navigateTo(view) {
+      uiState.currentView = view;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderNavigation();
+      renderCurrentView();
+    }
+
+    function openDailyDetail(dateStr, tab = 'all') {
+      uiState.selectedDate = dateStr || getWIBDateString();
+      uiState.dailyActiveTab = tab;
+      uiState.currentView = 'daily';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderNavigation();
+      renderCurrentView();
+    }
+
+    function toggleMobileMoreDrawer() {
+      const drawer = document.getElementById('mobileMoreDrawer');
+      drawer.classList.toggle('hidden');
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 5. ANALYTICS & DATA AGGREGATION ENGINE (100% REAL DATA)
+    // =========================================================================
+    function computeJournalMetrics(targetYear = null) {
+      let totalDaysWithEntries = 0;
+      let totalActivities = 0;
+      let totalLessons = 0;
+      let totalGood = 0;
+      let totalBad = 0;
+      let totalFreeNotes = 0;
+
+      const monthlyStats = Array.from({ length: 12 }, (_, idx) => ({
+        monthIndex: idx,
+        monthName: MONTHS_ID[idx],
+        monthShort: MONTHS_SHORT_ID[idx],
+        activeDays: 0,
+        activities: 0,
+        lessons: 0,
+        good: 0,
+        bad: 0,
+        freeNotes: 0,
+        achievements: 0,
+        totalEntries: 0
+      }));
+
+      const lessonCategoryCounts = {};
+
+      Object.entries(journalData.days).forEach(([dateStr, day]) => {
+        const [yStr, mStr] = dateStr.split('-');
+        const y = parseInt(yStr, 10);
+        const mIdx = parseInt(mStr, 10) - 1;
+        if (targetYear !== null && y !== targetYear) return;
+
+        const actCount = (day.activities || []).length;
+        const lesCount = (day.lessons || []).length;
+        const goodCount = (day.good || []).length;
+        const badCount = (day.bad || []).length;
+        const noteCount = (day.freeNote && day.freeNote.trim().length > 0) ? 1 : 0;
+        const dayTotal = actCount + lesCount + goodCount + badCount + noteCount;
+
+        if (dayTotal > 0) {
+          totalDaysWithEntries++;
+          if (mIdx >= 0 && mIdx < 12) {
+            monthlyStats[mIdx].activeDays++;
+          }
+        }
+
+        totalActivities += actCount;
+        totalLessons += lesCount;
+        totalGood += goodCount;
+        totalBad += badCount;
+        totalFreeNotes += noteCount;
+
+        (day.lessons || []).forEach(l => {
+          const cat = l.category || 'Lainnya';
+          lessonCategoryCounts[cat] = (lessonCategoryCounts[cat] || 0) + 1;
+        });
+
+        if (mIdx >= 0 && mIdx < 12) {
+          monthlyStats[mIdx].activities += actCount;
+          monthlyStats[mIdx].lessons += lesCount;
+          monthlyStats[mIdx].good += goodCount;
+          monthlyStats[mIdx].bad += badCount;
+          monthlyStats[mIdx].freeNotes += noteCount;
+          monthlyStats[mIdx].totalEntries += dayTotal;
+        }
+      });
+
+      let totalAchievements = 0;
+      (journalData.achievements || []).forEach(ach => {
+        const [yStr, mStr] = (ach.date || '').split('-');
+        const y = parseInt(yStr, 10);
+        const mIdx = parseInt(mStr, 10) - 1;
+        if (targetYear !== null && y !== targetYear) return;
+        totalAchievements++;
+        if (mIdx >= 0 && mIdx < 12) {
+          monthlyStats[mIdx].achievements++;
+          monthlyStats[mIdx].totalEntries++;
+        }
+      });
+
+      // Find most active month (by activeDays) and highest entries month
+      let mostActiveMonth = null;
+      let highestEntriesMonth = null;
+      monthlyStats.forEach(ms => {
+        if (ms.activeDays > 0 && (!mostActiveMonth || ms.activeDays > mostActiveMonth.activeDays)) {
+          mostActiveMonth = ms;
+        }
+        if (ms.totalEntries > 0 && (!highestEntriesMonth || ms.totalEntries > highestEntriesMonth.totalEntries)) {
+          highestEntriesMonth = ms;
+        }
+      });
+
+      let topLessonCategory = null;
+      Object.entries(lessonCategoryCounts).forEach(([cat, count]) => {
+        if (!topLessonCategory || count > topLessonCategory.count) {
+          topLessonCategory = { category: cat, count };
+        }
+      });
+
+      return {
+        totalDaysWithEntries,
+        totalActivities,
+        totalLessons,
+        totalGood,
+        totalBad,
+        totalFreeNotes,
+        totalAchievements,
+        totalAllEntries: totalActivities + totalLessons + totalGood + totalBad + totalFreeNotes + totalAchievements,
+        monthlyStats,
+        mostActiveMonth,
+        highestEntriesMonth,
+        topLessonCategory
+      };
+    }
+
+    function getAllEntriesFlattened() {
+      const items = [];
+      Object.entries(journalData.days).forEach(([dateStr, day]) => {
+        (day.activities || []).forEach(a => {
+          items.push({
+            id: a.id,
+            date: dateStr,
+            category: 'activities',
+            title: a.title,
+            description: a.description || '',
+            meta: a.time ? `Pukul ${a.time} WIB` : '',
+            sortKey: `${dateStr}T${a.time || '00:00'}_${a.createdAt || ''}`
+          });
+        });
+        (day.lessons || []).forEach(l => {
+          items.push({
+            id: l.id,
+            date: dateStr,
+            category: 'lessons',
+            title: l.title,
+            description: l.description || '',
+            meta: [l.category, l.source].filter(Boolean).join(' • '),
+            sortKey: `${dateStr}T12:00_${l.createdAt || ''}`
+          });
+        });
+        (day.good || []).forEach(g => {
+          items.push({
+            id: g.id,
+            date: dateStr,
+            category: 'good',
+            title: g.title,
+            description: g.description || '',
+            meta: '',
+            sortKey: `${dateStr}T14:00_${g.createdAt || ''}`
+          });
+        });
+        (day.bad || []).forEach(b => {
+          items.push({
+            id: b.id,
+            date: dateStr,
+            category: 'bad',
+            title: b.title,
+            description: b.description || '',
+            meta: '',
+            sortKey: `${dateStr}T16:00_${b.createdAt || ''}`
+          });
+        });
+        if (day.freeNote && day.freeNote.trim().length > 0) {
+          items.push({
+            id: `freenote_${dateStr}`,
+            date: dateStr,
+            category: 'freeNotes',
+            title: 'Catatan Bebas Harian',
+            description: day.freeNote.trim(),
+            meta: '',
+            sortKey: `${dateStr}T23:59_${day.freeNoteUpdatedAt || ''}`
+          });
+        }
+      });
+
+      (journalData.achievements || []).forEach(ach => {
+        items.push({
+          id: ach.id,
+          date: ach.date,
+          category: 'achievements',
+          title: ach.title,
+          description: ach.description || '',
+          meta: [ach.category, ach.tier].filter(Boolean).join(' • '),
+          sortKey: `${ach.date}T20:00_${ach.createdAt || ''}`
+        });
+      });
+
+      return items.sort((a, b) => b.sortKey.localeCompare(a.sortKey));
+    }
+
+    // =========================================================================
+    // 6. VIEW 1: DASHBOARD
+    // =========================================================================
+    function renderDashboardView() {
+      const todayStr = getWIBDateString();
+      const todayData = journalData.days[todayStr] || { activities: [], lessons: [], good: [], bad: [], freeNote: '' };
+      const todayCount =
+        (todayData.activities?.length || 0) +
+        (todayData.lessons?.length || 0) +
+        (todayData.good?.length || 0) +
+        (todayData.bad?.length || 0) +
+        (todayData.freeNote && todayData.freeNote.trim() ? 1 : 0);
+
+      const allMetrics = computeJournalMetrics(null);
+      const currentMonthIdx = getWIBParts().month - 1;
+      const currentYearNow = getWIBParts().year;
+      const thisYearMetrics = computeJournalMetrics(currentYearNow);
+      const thisMonthStats = thisYearMetrics.monthlyStats[currentMonthIdx];
+      const recentEntries = getAllEntriesFlattened().slice(0, 6);
+
+      return `
+        <div class="space-y-6 animate-view">
+          <!-- A. Welcome Header -->
+          <section class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-6 sm:p-7 shadow-apple border border-black/[0.04] dark:border-white/[0.06] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0071E3]/10 dark:bg-[#0A84FF]/15 text-[#0071E3] dark:text-[#0A84FF] text-[12px] font-medium mb-2.5">
+                <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
+                <span>${formatFullDateWithDayID(todayStr)} • WIB</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">${getWIBGreeting()}!</h2>
+              <p class="text-[14px] text-[#6E6E73] dark:text-[#98989D] mt-1">
+                Dokumentasikan perjalanan hidup Anda untuk tahun jurnal <strong class="text-[#1D1D1F] dark:text-white">${uiState.activeYear}</strong>.
+              </p>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <button onclick="openDailyDetail('${todayStr}')" class="px-4 py-2.5 rounded-2xl bg-[#0071E3] hover:bg-[#0062C4] dark:bg-[#0A84FF] text-white text-[13px] font-medium shadow-sm flex items-center gap-2 transition active:scale-98">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Catat Hari Ini</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- B. Today's Daily Summary -->
+          <section class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-6 shadow-apple border border-black/[0.04] dark:border-white/[0.06]">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-[17px] font-semibold tracking-tight">Ringkasan Hari Ini</h3>
+                <p class="text-[12px] text-[#6E6E73] dark:text-[#98989D]">${formatDateID(todayStr)}</p>
+              </div>
+              <button onclick="openDailyDetail('${todayStr}')" class="text-[13px] font-medium text-[#0071E3] dark:text-[#0A84FF] hover:underline flex items-center gap-1">
+                <span>Buka Jurnal</span>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            ${todayCount === 0 ? `
+              <div class="py-8 px-4 rounded-2xl bg-[#F5F5F7]/70 dark:bg-[#2C2C2E]/50 border border-dashed border-black/10 dark:border-white/10 text-center">
+                <div class="w-11 h-11 rounded-2xl bg-white dark:bg-[#1C1C1E] shadow-xs flex items-center justify-center mx-auto mb-3 text-[#0071E3] dark:text-[#0A84FF]">
+                  <i data-lucide="feather" class="w-5 h-5"></i>
+                </div>
+                <h4 class="text-[15px] font-semibold">Belum ada catatan untuk hari ini</h4>
+                <p class="text-[13px] text-[#6E6E73] dark:text-[#98989D] max-w-md mx-auto mt-1 mb-4">
+                  Luangkan beberapa menit untuk mencatat aktivitas, pelajaran baru, atau hal baik yang terjadi hari ini.
+                </p>
+                <button onclick="openDailyDetail('${todayStr}')" class="px-4 py-2 rounded-xl bg-[#0071E3] dark:bg-[#0A84FF] text-white text-[13px] font-medium hover:opacity-95 transition">
+                  Mulai Menulis Hari Ini
+                </button>
+              </div>
+            ` : `
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                ${[
+                  { key: 'activities', count: todayData.activities.length },
+                  { key: 'lessons', count: todayData.lessons.length },
+                  { key: 'good', count: todayData.good.length },
+                  { key: 'bad', count: todayData.bad.length },
+                  { key: 'freeNotes', count: todayData.freeNote && todayData.freeNote.trim() ? 1 : 0 }
+                ].map(item => {
+                  const meta = CATEGORY_META[item.key];
+                  return `
+                    <div onclick="openDailyDetail('${todayStr}', '${item.key}')" class="cursor-pointer p-3.5 rounded-2xl bg-[#F5F5F7]/80 dark:bg-[#2C2C2E]/70 hover:ring-1 hover:ring-[#0071E3]/40 transition">
+                      <div class="flex items-center justify-between mb-2">
+                        <span class="w-7 h-7 rounded-xl ${meta.badgeBg} flex items-center justify-center">
+                          <i data-lucide="${meta.icon}" class="w-3.5 h-3.5"></i>
+                        </span>
+                        <span class="text-lg font-bold">${item.count}</span>
+                      </div>
+                      <div class="text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D] truncate">${meta.short}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </section>
+
+          <!-- C. Journal Overview (All-Time Stats) -->
+          <section>
+            <h3 class="text-[15px] font-semibold text-[#6E6E73] dark:text-[#98989D] mb-3 px-1">Ikhtisar Keseluruhan Jurnal</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+              ${[
+                { label: 'Total Hari Dicatat', val: allMetrics.totalDaysWithEntries, icon: 'calendar-check', color: 'text-[#0071E3] dark:text-[#0A84FF]' },
+                { label: 'Total Kegiatan', val: allMetrics.totalActivities, icon: 'check-circle-2', color: 'text-sky-500' },
+                { label: 'Total Pembelajaran', val: allMetrics.totalLessons, icon: 'lightbulb', color: 'text-purple-500' },
+                { label: 'Total Hal Positif', val: allMetrics.totalGood, icon: 'sparkles', color: 'text-emerald-500' },
+                { label: 'Total Tantangan', val: allMetrics.totalBad, icon: 'shield-alert', color: 'text-amber-500' },
+                { label: 'Total Pencapaian', val: allMetrics.totalAchievements, icon: 'trophy', color: 'text-yellow-500' }
+              ].map(s => `
+                <div class="bg-white dark:bg-[#1C1C1E] rounded-2xl p-4 shadow-apple border border-black/[0.04] dark:border-white/[0.06]">
+                  <div class="flex items-center justify-between mb-2">
+                    <i data-lucide="${s.icon}" class="w-4 h-4 ${s.color}"></i>
+                  </div>
+                  <div class="text-2xl font-bold tracking-tight">${s.val}</div>
+                  <div class="text-[11.5px] text-[#6E6E73] dark:text-[#98989D] mt-0.5">${s.label}</div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- D & E. Recent Entries + Current Month Overview -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Recent Entries -->
+            <section class="lg:col-span-2 bg-white dark:bg-[#1C1C1E] rounded-3xl p-6 shadow-apple border border-black/[0.04] dark:border-white/[0.06]">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-[17px] font-semibold tracking-tight">Catatan Terbaru</h3>
+                <button onclick="navigateTo('timeline')" class="text-[13px] font-medium text-[#0071E3] dark:text-[#0A84FF] hover:underline">Lihat Semua</button>
+              </div>
+
+              ${recentEntries.length === 0 ? `
+                <div class="py-10 text-center text-[13px] text-[#6E6E73] dark:text-[#98989D]">
+                  Belum ada riwayat catatan. Mulailah menulis perjalanan pertama Anda.
+                </div>
+              ` : `
+                <div class="space-y-2.5">
+                  ${recentEntries.map(entry => {
+                    const isAch = entry.category === 'achievements';
+                    const meta = isAch
+                      ? { short: 'Achievement', badgeBg: 'bg-amber-500/10 text-amber-600 dark:text-amber-400', icon: 'trophy' }
+                      : CATEGORY_META[entry.category];
+                    const clickAction = isAch ? `navigateTo('achievements')` : `openDailyDetail('${entry.date}', '${entry.category}')`;
+                    return `
+                      <div onclick="${clickAction}" class="cursor-pointer p-3.5 rounded-2xl bg-[#F5F5F7]/65 dark:bg-[#2C2C2E]/60 hover:bg-[#F5F5F7] dark:hover:bg-[#2C2C2E] transition flex items-start justify-between gap-3">
+                        <div class="min-w-0 flex-1">
+                          <div class="flex items-center gap-2 mb-1">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-medium ${meta.badgeBg}">
+                              <i data-lucide="${meta.icon}" class="w-3 h-3"></i>
+                              ${meta.short}
+                            </span>
+                            <span class="text-[11px] text-[#6E6E73] dark:text-[#98989D]">${formatDateID(entry.date)}</span>
+                          </div>
+                          <div class="text-[14px] font-semibold truncate">${escapeHTML(entry.title)}</div>
+                          ${entry.description ? `<p class="text-[12.5px] text-[#6E6E73] dark:text-[#98989D] line-clamp-1 mt-0.5">${escapeHTML(entry.description)}</p>` : ''}
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6E73] shrink-0 mt-1"></i>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              `}
+            </section>
+
+            <!-- Monthly Overview Card -->
+            <section class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-6 shadow-apple border border-black/[0.04] dark:border-white/[0.06] flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <h3 class="text-[17px] font-semibold tracking-tight">Bulan Ini</h3>
+                  <span class="text-[12px] font-medium px-2.5 py-0.5 rounded-full bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[#6E6E73] dark:text-[#98989D]">
+                    ${MONTHS_ID[currentMonthIdx]} ${currentYearNow}
+                  </span>
+                </div>
+                <p class="text-[12px] text-[#6E6E73] dark:text-[#98989D] mb-5">Ringkasan dokumentasi bulan berjalan</p>
+
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between p-3 rounded-2xl bg-[#F5F5F7]/80 dark:bg-[#2C2C2E]/70">
+                    <span class="text-[13px] text-[#6E6E73] dark:text-[#98989D]">Hari Aktif Menulis</span>
+                    <span class="text-[15px] font-bold">${thisMonthStats.activeDays} hari</span>
+                  </div>
+                  <div class="flex items-center justify-between p-3 rounded-2xl bg-[#F5F5F7]/80 dark:bg-[#2C2C2E]/70">
+                    <span class="text-[13px] text-[#6E6E73] dark:text-[#98989D]">Aktivitas Tercatat</span>
+                    <span class="text-[15px] font-bold">${thisMonthStats.activities}</span>
+                  </div>
+                  <div class="flex items-center justify-between p-3 rounded-2xl bg-[#F5F5F7]/80 dark:bg-[#2C2C2E]/70">
+                    <span class="text-[13px] text-[#6E6E73] dark:text-[#98989D]">Pelajaran Diperoleh</span>
+                    <span class="text-[15px] font-bold">${thisMonthStats.lessons}</span>
+                  </div>
+                  <div class="flex items-center justify-between p-3 rounded-2xl bg-[#F5F5F7]/80 dark:bg-[#2C2C2E]/70">
+                    <span class="text-[13px] text-[#6E6E73] dark:text-[#98989D]">Hal Positif</span>
+                    <span class="text-[15px] font-bold text-emerald-600 dark:text-emerald-400">${thisMonthStats.good}</span>
+                  </div>
+                </div>
+              </div>
+
+              <button onclick="navigateTo('analytics')" class="mt-5 w-full py-2.5 rounded-2xl bg-[#F5F5F7] dark:bg-[#2C2C2E] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] text-[13px] font-medium transition">
+                Lihat Statistik Lengkap
+              </button>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. VIEW 2: DAILY JOURNAL DETAIL (5 CATEGORIES + AUTOSAVE FREE NOTES)
+    // =========================================================================
+    function renderDailyJournalView() {
+      const dateStr = uiState.selectedDate;
+      const day = journalData.days[dateStr] || { activities: [], lessons: [], good: [], bad: [], freeNote: '', freeNoteUpdatedAt: '' };
+      const tab = uiState.dailyActiveTab;
+
+      const tabs = [
+        { id: 'all', label: 'Semua', count: (day.activities?.length || 0) + (day.lessons?.length || 0) + (day.good?.length || 0) + (day.bad?.length || 0) + (day.freeNote?.trim() ? 1 : 0) },
+        { id: 'activities', label: 'Activities', count: day.activities?.length || 0 },
+        { id: 'lessons', label: 'Lessons', count: day.lessons?.length || 0 },
+        { id: 'good', label: 'Good Things', count: day.good?.length || 0 },
+        { id: 'bad', label: 'Challenges', count: day.bad?.length || 0 },
+        { id: 'freeNotes', label: 'Free Notes', count: day.freeNote?.trim() ? 1 : 0 }
+      ];
+
+      const showSection = (sec) => tab === 'all' || tab === sec;
+
+      return `
+        <div class="space-y-6 animate-view">
+          <!-- Top Date Navigation Header -->
+          <section class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-5 sm:p-6 shadow-apple border border-black/[0.04] dark:border-white/[0.06]">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div>
+                <button onclick="navigateTo('calendar')" class="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D] hover:text-[#0071E3] mb-2">
+                  <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                  <span>Kembali ke Kalender</span>
+                </button>
+                <h2 class="text-xl sm:text-2xl font-bold tracking-tight">${formatFullDateWithDayID(dateStr)}</h2>
+                <p class="text-[12.5px] text-[#6E6E73] dark:text-[#98989D] mt-0.5">
+                  ${dateStr === getWIBDateString() ? 'Hari Ini • Zona Waktu WIB' : 'Arsip Jurnal Harian'}
+                </p>
+              </div>
+
+              <div class="flex items-center gap-2 self-start sm:self-center">
+                <button onclick="openDailyDetail('${addDaysToDateStr(dateStr, -1)}', '${tab}')" title="Hari Sebelumnya" class="p-2.5 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] hover:opacity-80 transition">
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <button onclick="openDailyDetail('${getWIBDateString()}', '${tab}')" class="px-3.5 py-2 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[12.5px] font-medium hover:opacity-80 transition">
+                  Hari Ini
+                </button>
+                <button onclick="openDailyDetail('${addDaysToDateStr(dateStr, 1)}', '${tab}')" title="Hari Berikutnya" class="p-2.5 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] hover:opacity-80 transition">
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-4 mt-4 border-t border-black/[0.05] dark:border-white/[0.06]">
+              ${tabs.map(t => `
+                <button onclick="uiState.dailyActiveTab='${t.id}'; renderCurrentView()" class="px-3.5 py-1.5 rounded-full text-[12.5px] font-medium whitespace-nowrap transition flex items-center gap-1.5 ${
+                  tab === t.id
+                    ? 'bg-[#0071E3] dark:bg-[#0A84FF] text-white'
+                    : 'bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[#6E6E73] dark:text-[#98989D] hover:text-[#1D1D1F] dark:hover:text-white'
+                }">
+                  <span>${t.label}</span>
+                  <span class="text-[11px] opacity-80">(${t.count})</span>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- A. Daily Activities -->
+          ${showSection('activities') ? renderDailyCategoryCard('activities', dateStr, day.activities || [], 'Catat seluruh kegiatan, rutinitas, atau agenda yang dilakukan hari ini.') : ''}
+
+          <!-- B. Lessons Learned -->
+          ${showSection('lessons') ? renderDailyCategoryCard('lessons', dateStr, day.lessons || [], 'Dokumentasikan ilmu, wawasan, atau pelajaran berharga yang diperoleh hari ini.') : ''}
+
+          <!-- C. Good Things -->
+          ${showSection('good') ? renderDailyCategoryCard('good', dateStr, day.good || [], 'Abadikan keberuntungan, momen menyenangkan, atau kebaikan yang Anda alami hari ini.') : ''}
+
+          <!-- D. Bad Things & Challenges -->
+          ${showSection('bad') ? renderDailyCategoryCard('bad', dateStr, day.bad || [], 'Catat tantangan, kesalahan, atau kejadian kurang menyenangkan sebagai bahan pemahaman diri tanpa menghakimi.') : ''}
+
+          <!-- E. Daily Free Notes (Autosave Editor) -->
+          ${showSection('freeNotes') ? `
+            <section class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-5 sm:p-6 shadow-apple border border-black/[0.04] dark:border-white/[0.06]">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-2xl bg-gray-500/10 text-gray-700 dark:text-gray-300 flex items-center justify-center">
+                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-[16px] font-semibold">Daily Free Notes</h3>
+                    <p class="text-[12px] text-[#6E6E73] dark:text-[#98989D]">Ruang menulis bebas tanpa batasan kategori</p>
+                  </div>
+                </div>
+                <span id="freeNoteStatus" class="text-[11.5px] font-medium px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                  ${day.freeNoteUpdatedAt ? `Tersimpan (${day.freeNoteUpdatedAt})` : 'Siap menulis'}
+                </span>
+              </div>
+              <textarea
+                id="dailyFreeNoteTextarea"
+                oninput="handleFreeNoteInput('${dateStr}', this.value)"
+                onblur="flushFreeNoteSave('${dateStr}', this.value)"
+                rows="7"
+                placeholder="Tuliskan cerita panjang, isi pikiran, ide, atau refleksi bebas Anda hari ini..."
+                class="w-full p-4 rounded-2xl bg-[#F5F5F7]/75 dark:bg-[#2C2C2E]/70 border border-black/[0.05] dark:border-white/[0.06] text-[14px] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#0071E3]/40 resize-y"
+              >${escapeHTML(day.freeNote || '')}</textarea>
+            </section>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderDailyCategoryCard(catKey, dateStr, items, subtitle) {
+      const meta = CATEGORY_META[catKey];
+      return `
+        <section class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-5 sm:p-6 shadow-apple border border-black/[0.04] dark:border-white/[0.06]">
+          <div class="flex items-start sm:items-center justify-between gap-3 mb-4">
+            <div class="flex items-start sm:items-center gap-3">
+              <div class="w-9 h-9 rounded-2xl ${meta.badgeBg} flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+                <i data-lucide="${meta.icon}" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="text-[16px] font-semibold">${meta.label}</h3>
+                <p class="text-[12px] text-[#6E6E73] dark:text-[#98989D]">${subtitle}</p>
+              </div>
+            </div>
+            <button onclick="openEntryModal('${catKey}', '${dateStr}')" class="px-3.5 py-2 rounded-xl bg-[#0071E3]/10 dark:bg-[#0A84FF]/15 text-[#0071E3] dark:text-[#0A84FF] hover:bg-[#0071E3] hover:text-white dark:hover:bg-[#0A84FF] dark:hover:text-white text-[12.5px] font-medium flex items-center gap-1.5 shrink-0 transition">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Tambah</span>
+            </button>
+          </div>
+
+          ${items.length === 0 ? `
+            <div class="py-6 px-4 rounded-2xl bg-[#F5F5F7]/60 dark:bg-[#2C2C2E]/40 text-center text-[13px] text-[#6E6E73] dark:text-[#98989D]">
+              Belum ada catatan pada kategori ${meta.label}.
+            </div>
+          ` : `
+            <div class="space-y-2.5">
+              ${items.map(item => `
+                <div class="p-4 rounded-2xl bg-[#F5F5F7]/75 dark:bg-[#2C2C2E]/65 border border-black/[0.03] dark:border-white/[0.05] group">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-center gap-2 mb-1">
+                        ${item.time ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white dark:bg-[#1C1C1E] text-[#0071E3] dark:text-[#0A84FF]">${escapeHTML(item.time)} WIB</span>` : ''}
+                        ${item.category ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400">${escapeHTML(item.category)}</span>` : ''}
+                        ${item.source ? `<span class="text-[11px] text-[#6E6E73] dark:text-[#98989D]">Sumber: ${escapeHTML(item.source)}</span>` : ''}
+                      </div>
+                      <h4 class="text-[14.5px] font-semibold leading-snug">${escapeHTML(item.title)}</h4>
+                      ${item.description ? `<p class="text-[13px] text-[#6E6E73] dark:text-[#98989D] mt-1.5 whitespace-pre-line leading-relaxed">${escapeHTML(item.description)}</p>` : ''}
+                      <div class="text-[10.5px] text-[#6E6E73]/80 dark:text-[#98989D]/70 mt-2">
+                        Dicatat: ${escapeHTML(item.createdAt || formatDateID(dateStr))}
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button onclick="openEntryModal('${catKey}', '${dateStr}', '${item.id}')" title="Edit" class="p-2 rounded-xl text-[#6E6E73] hover:text-[#0071E3] hover:bg-white dark:hover:bg-[#1C1C1E] transition">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                      </button>
+                      <button onclick="confirmDeleteEntry('${catKey}', '${dateStr}', '${item.id}')" title="Hapus" class="p-2 rounded-xl text-[#6E6E73] hover:text-red-500 hover:bg-white dark:hover:bg-[#1C1C1E] transition">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function handleFreeNoteInput(dateStr, value) {
+      const statusEl = document.getElementById('freeNoteStatus');
+      if (statusEl) {
+        statusEl.textContent = 'Menyimpan...';
+      }
+      clearTimeout(freeNoteAutosaveTimer);
+      freeNoteAutosaveTimer = setTimeout(() => {
+        flushFreeNoteSave(dateStr, value);
+      }, 650);
+    }
+
+    function flushFreeNoteSave(dateStr, value) {
+      clearTimeout(freeNoteAutosaveTimer);
+      const day = ensureDayRecord(dateStr);
+      if (day.freeNote === value) return;
+      const nowTime = getWIBParts().timeStr + ' WIB';
+      day.freeNote = value;
+      day.freeNoteUpdatedAt = nowTime;
+      saveJournalData(true);
+      const statusEl = document.getElementById('freeNoteStatus');
+      if (statusEl) {
+        statusEl.textContent = `Tersimpan otomatis (${nowTime})`;
+      }
+    }
+
+    function openEntryModal(catKey, dateStr, entryId = null) {
+      const meta = CATEGORY_META[catKey];
+      const day = journalData.days[dateStr] || {};
+      const existing = entryId ? (day[catKey] || []).find(i => i.id === entryId) : null;
+
+      let extraFieldsHtml = '';
+      if (catKey === 'activities') {
+        extraFieldsHtml = `
+          <div>
+            <label class="block text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D] mb-1.5">Waktu Kegiatan (Opsional)</label>
+            <input id="entryTimeInput" type="time" value="${escapeHTML(existing?.time || '')}" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[14px] focus:outline-none focus:ring-2 focus:ring-[#0071E3]/40" />
+          </div>
+        `;
+      } else if (catKey === 'lessons') {
+        extraFieldsHtml = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D] mb-1.5">Kategori Pembelajaran</label>
+              <select id="entryLessonCatInput" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[14px] focus:outline-none">
+                ${LESSON_CATEGORIES.map(c => `<option value="${c}" ${existing?.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D] mb-1.5">Sumber (Opsional)</label>
+              <input id="entrySourceInput" type="text" value="${escapeHTML(existing?.source || '')}" placeholder="Buku, pengalaman, diskusi..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[14px] focus:outline-none focus:ring-2 focus:ring-[#0071E3]/40" />
+            </div>
+          </div>
+        `;
+      }
+
+      const modalCard = document.getElementById('appModalCard');
+      modalCard.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl ${meta.badgeBg} flex items-center justify-center">
+              <i data-lucide="${meta.icon}" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <h3 class="text-[16px] font-bold">${existing ? 'Edit' : 'Tambah'} ${meta.label}</h3>
+              <p class="text-[11.5px] text-[#6E6E73] dark:text-[#98989D]">${formatDateID(dateStr)}</p>
+            </div>
+          </div>
+          <button onclick="closeAppModal()" class="p-1.5 rounded-xl text-[#6E6E73] hover:bg-black/5 dark:hover:bg-white/10">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <form onsubmit="saveEntryForm(event, '${catKey}', '${dateStr}', ${entryId ? `'${entryId}'` : 'null'})" class="space-y-4">
+          <div>
+            <label class="block text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D] mb-1.5">Judul *</label>
+            <input id="entryTitleInput" type="text" required value="${escapeHTML(existing?.title || '')}" placeholder="Tulis judul singkat dan jelas..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[14px] focus:outline-none focus:ring-2 focus:ring-[#0071E3]/40" />
+          </div>
+
+          ${extraFieldsHtml}
+
+          <div>
+            <label class="block text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D] mb-1.5">Deskripsi / Detail</label>
+            <textarea id="entryDescInput" rows="4" placeholder="Ceritakan detail pengalaman atau catatan Anda..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[14px] focus:outline-none focus:ring-2 focus:ring-[#0071E3]/40 resize-y">${escapeHTML(existing?.description || '')}</textarea>
+          </div>
+
+          <div class="flex items-center justify-end gap-2.5 pt-2">
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2.5 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[13px] font-medium">Batal</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#0071E3] dark:bg-[#0A84FF] text-white text-[13px] font-medium shadow-sm">Simpan Catatan</button>
+          </div>
+        </form>
+      `;
+
+      document.getElementById('appModal').classList.remove('hidden');
+      lucide.createIcons();
+      setTimeout(() => document.getElementById('entryTitleInput')?.focus(), 50);
+    }
+
+    function saveEntryForm(e, catKey, dateStr, entryId) {
+      e.preventDefault();
+      const title = document.getElementById('entryTitleInput').value.trim();
+      const description = document.getElementById('entryDescInput').value.trim();
+      if (!title) return;
+
+      const day = ensureDayRecord(dateStr);
+      const list = day[catKey] || [];
+      const wibStamp = `${formatDateID(getWIBDateString())}, ${getWIBParts().timeStr} WIB`;
+
+      const payload = {
+        id: entryId || generateId(catKey),
+        title,
+        description,
+        date: dateStr,
+        createdAt: entryId ? (list.find(x => x.id === entryId)?.createdAt || wibStamp) : wibStamp
+      };
+
+      if (catKey === 'activities') {
+        payload.time = document.getElementById('entryTimeInput')?.value || '';
+      } else if (catKey === 'lessons') {
+        payload.category = document.getElementById('entryLessonCatInput')?.value || 'Lainnya';
+        payload.source = document.getElementById('entrySourceInput')?.value.trim() || '';
+      }
+
+      if (entryId) {
+        const idx = list.findIndex(x => x.id === entryId);
+        if (idx !== -1) list[idx] = payload;
+      } else {
+        list.push(payload);
+      }
+
+      day[catKey] = list;
+      saveJournalData(false);
+      closeAppModal();
+      renderCurrentView();
+    }
+
+    function confirmDeleteEntry(catKey, dateStr, entryId) {
+      showConfirmModal(
+        'Hapus Catatan Ini?',
+        'Catatan yang sudah dihapus tidak dapat dikembalikan kecuali Anda memiliki file backup.',
+        () => {
+          const day = journalData.days[dateStr];
+          if (day && Array.isArray(day[catKey])) {
+            day[catKey] = day[catKey].filter(i => i.id !== entryId);
+            saveJournalData(false);
+            renderCurrentView();
+          }
+        }
+      );
+    }
+
+    // =========================================================================
+    // 8. VIEW 3: INTERACTIVE CALENDAR (MONDAY FIRST)
+    // =========================================================================
+    function renderCalendarView() {
+      const year = uiState.calendarYear;
+      const month = uiState.calendarMonth; // 0..11
+      const todayStr = getWIBDateString();
+
+      // Calculate first day of month (Monday = 0 .. Sunday = 6)
+      const firstDayUtc = new Date(Date.UTC(year, month, 1, 12, 0, 0));
+      const startWeekday = (firstDayUtc.getUTCDay() + 6) % 7;
+      const daysInMonth = new Date(Date.UTC(year, month + 1, 0, 12, 0, 0)).getUTCDate();
+
+      let cellsHtml = '';
+      for (let i = 0; i < startWeekday; i++) {
+        cellsHtml += `<div class="h-20 sm:h-24 rounded-2xl bg-black/[0.015] dark:bg-white/[0.02]"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const day = journalData.days[dateStr];
+        const achCount = (journalData.achievements || []).filter(a => a.date === dateStr).length;
+
+        const actCount = day?.activities?.length || 0;
+        const lesCount = day?.lessons?.length || 0;
+        const goodCount = day?.good?.length || 0;
+        const badCount = day?.bad?.length || 0;
+        const noteCount = (day?.freeNote && day.freeNote.trim()) ? 1 : 0;
+        const total = actCount + lesCount + goodCount + badCount + noteCount + achCount;
+
+        const isToday = dateStr === todayStr;
+
+        cellsHtml += `
+          <button onclick="openDailyDetail('${dateStr}')" class="h-20 sm:h-24 p-2 sm:p-2.5 rounded-2xl border text-left flex flex-col justify-between transition group ${
+            isToday
+              ? 'bg-[#0071E3]/[0.06] dark:bg-[#0A84FF]/[0.12] border-[#0071E3] dark:border-[#0A84FF]'
+              : total > 0
+                ? 'bg-white dark:bg-[#1C1C1E] border-black/[0.08] dark:border-white/[0.1] hover:border-[#0071E3]/50 shadow-2xs'
+                : 'bg-white/60 dark:bg-[#1C1C1E]/50 border-black/[0.04] dark:border-white/[0.05] hover:bg-white dark:hover:bg-[#1C1C1E]'
+          }">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-[13px] sm:text-[14px] font-semibold ${isToday ? 'w-6 h-6 rounded-full bg-[#0071E3] dark:bg-[#0A84FF] text-white flex items-center justify-center text-[12px]' : ''}">
+                ${d}
+              </span>
+              ${total > 0 ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7]">${total}</span>` : ''}
+            </div>
+
+            <!-- Category Indicator Dots -->
+            <div class="flex flex-wrap items-center gap-1 mt-auto">
+              ${actCount > 0 ? `<span title="Activities" class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#0071E3]"></span>` : ''}
+              ${lesCount > 0 ? `<span title="Lessons" class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-purple-500"></span>` : ''}
+              ${goodCount > 0 ? `<span title="Good Things" class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500"></span>` : ''}
+              ${badCount > 0 ? `<span title="Challenges" class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-500"></span>` : ''}
+              ${noteCount > 0 ? `<span title="Free Note" class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-gray-500"></span>` : ''}
+              ${achCount > 0 ? `<span title="Achievement" class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-yellow-400"></span>` : ''}
+            </div>
+          </button>
+        `;
+      }
+
+      return `
+        <div class="space-y-5 animate-view">
+          <section class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-5 sm:p-6 shadow-apple border border-black/[0.04] dark:border-white/[0.06]">
+            <!-- Calendar Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+              <div>
+                <h2 class="text-xl sm:text-2xl font-bold tracking-tight">${MONTHS_ID[month]} ${year}</h2>
+                <p class="text-[12.5px] text-[#6E6E73] dark:text-[#98989D]">Klik tanggal mana pun untuk membuka atau menulis jurnal harian</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="shiftCalendarMonth(-1)" class="p-2.5 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] hover:opacity-80 transition" title="Bulan Sebelumnya">
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <select onchange="uiState.calendarYear=parseInt(this.value); uiState.activeYear=uiState.calendarYear; populateYearSelectors(); renderCurrentView()" class="px-3 py-2 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[13px] font-semibold focus:outline-none">
+                  ${journalData.years.map(y => `<option value="${y}" ${y === year ? 'selected' : ''}>${y}</option>`).join('')}
+                </select>
+                <button onclick="shiftCalendarMonth(1)" class="p-2.5 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] hover:opacity-80 transition" title="Bulan Berikutnya">
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+                <button onclick="jumpCalendarToday()" class="px-3.5 py-2 rounded-xl bg-[#0071E3] dark:bg-[#0A84FF] text-white text-[12.5px] font-medium">
+                  Hari Ini
+                </button>
+              </div>
+            </div>
+
+            <!-- Weekday Headers (Mon - Sun) -->
+            <div class="grid grid-cols-7 gap-1.5 sm:gap-2 mb-2">
+              ${WEEKDAYS_MON_FIRST.map(w => `
+                <div class="text-center text-[11.5px] font-semibold text-[#6E6E73] dark:text-[#98989D] py-1">${w}</div>
+              `).join('')}
+            </div>
+
+            <!-- Calendar Grid -->
+            <div class="grid grid-cols-7 gap-1.5 sm:gap-2">
+              ${cellsHtml}
+            </div>
+
+            <!-- Legend -->
+            <div class="flex flex-wrap items-center gap-4 pt-4 mt-5 border-t border-black/[0.05] dark:border-white/[0.06] text-[11.5px] text-[#6E6E73] dark:text-[#98989D]">
+              <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0071E3]"></span>Activities</span>
+              <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-500"></span>Lessons</span>
+              <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Good Things</span>
+              <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Challenges</span>
+              <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-gray-500"></span>Free Notes</span>
+              <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-yellow-400"></span>Achievements</span>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function shiftCalendarMonth(delta) {
+      let m = uiState.calendarMonth + delta;
+      let y = uiState.calendarYear;
+      if (m < 0) {
+        m = 11;
+        y -= 1;
+      } else if (m > 11) {
+        m = 0;
+        y += 1;
+      }
+      if (!journalData.years.includes(y)) {
+        journalData.years.push(y);
+        journalData.years.sort((a, b) => a - b);
+      }
+      uiState.calendarMonth = m;
+      uiState.calendarYear = y;
+      uiState.activeYear = y;
+      populateYearSelectors();
+      renderCurrentView();
+    }
+
+    function jumpCalendarToday() {
+      const now = getWIBParts();
+      uiState.calendarYear = now.year;
+      uiState.calendarMonth = now.month - 1;
+      uiState.activeYear = now.year;
+      populateYearSelectors();
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 9. VIEW 4: TIMELINE SYSTEM
+    // =========================================================================
+    function renderTimelineView() {
+      const all = getAllEntriesFlattened();
+      const filtered = all.filter(item => {
+        if (uiState.timelineCategory !== 'all' && item.category !== uiState.timelineCategory) return false;
+        const [y, m] = item.date.split('-');
+        if (uiState.timelineYear !== 'all' && y !== String(uiState.timelineYear)) return false;
+        if (uiState.timelineMonth !== 'all' && parseInt(m, 10) !== parseInt(uiState.timelineMonth, 10)) return false;
+        if (uiState.timelineSearch.trim()) {
+          const q = uiState.timelineSearch.toLowerCase();
+          const hay = `${item.title} ${item.description} ${item.meta}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      return `
+        <div class="space-y-6 animate-view">
+          <section class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-5 sm:p-6 shadow-apple border border-black/[0.04] dark:border-white/[0.06]">
+            <div class="mb-4">
+              <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Timeline Perjalanan</h2>
+              <p class="text-[13px] text-[#6E6E73] dark:text-[#98989D]">Alur kronologis seluruh catatan dan pencapaian hidup Anda</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              <div class="relative sm:col-span-2 lg:col-span-1">
+                <i data-lucide="search" class="w-4 h-4 text-[#6E6E73] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input
+                  type="text"
+                  value="${escapeHTML(uiState.timelineSearch)}"
+                  oninput="uiState.timelineSearch=this.value; renderCurrentView()"
+                  placeholder="Cari judul atau isi..."
+                  class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0071E3]/40"
+                />
+              </div>
+
+              <select onchange="uiState.timelineCategory=this.value; renderCurrentView()" class="px-3 py-2 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[13px] focus:outline-none">
+                <option value="all" ${uiState.timelineCategory === 'all' ? 'selected' : ''}>Semua Kategori</option>
+                <option value="activities" ${uiState.timelineCategory === 'activities' ? 'selected' : ''}>Daily Activities</option>
+                <option value="lessons" ${uiState.timelineCategory === 'lessons' ? 'selected' : ''}>Lessons Learned</option>
+                <option value="good" ${uiState.timelineCategory === 'good' ? 'selected' : ''}>Good Things</option>
+                <option value="bad" ${uiState.timelineCategory === 'bad' ? 'selected' : ''}>Bad Things & Challenges</option>
+                <option value="freeNotes" ${uiState.timelineCategory === 'freeNotes' ? 'selected' : ''}>Daily Free Notes</option>
+                <option value="achievements" ${uiState.timelineCategory === 'achievements' ? 'selected' : ''}>Achievements</option>
+              </select>
+
+              <select onchange="uiState.timelineMonth=this.value; renderCurrentView()" class="px-3 py-2 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[13px] focus:outline-none">
+                <option value="all" ${uiState.timelineMonth === 'all' ? 'selected' : ''}>Semua Bulan</option>
+                ${MONTHS_ID.map((m, idx) => `<option value="${idx + 1}" ${String(uiState.timelineMonth) === String(idx + 1) ? 'selected' : ''}>${m}</option>`).join('')}
+              </select>
+
+              <select onchange="uiState.timelineYear=this.value; renderCurrentView()" class="px-3 py-2 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[13px] focus:outline-none">
+                <option value="all" ${uiState.timelineYear === 'all' ? 'selected' : ''}>Semua Tahun</option>
+                ${[...journalData.years].reverse().map(y => `<option value="${y}" ${String(uiState.timelineYear) === String(y) ? 'selected' : ''}>${y}</option>`).join('')}
+              </select>
+            </div>
+          </section>
+
+          <!-- Timeline Feed -->
+          ${filtered.length === 0 ? `
+            <div class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-12 text-center shadow-apple border border-black/[0.04] dark:border-white/[0.06]">
+              <i data-lucide="clock" class="w-8 h-8 text-[#6E6E73] mx-auto mb-3 opacity-60"></i>
+              <h3 class="text-[15px] font-semibold">Tidak ada catatan ditemukan</h3>
+              <p class="text-[13px] text-[#6E6E73] dark:text-[#98989D] mt-1">Ubah filter pencarian atau mulai tulis jurnal baru hari ini.</p>
+            </div>
+          ` : `
+            <div class="relative pl-6 sm:pl-8 space-y-4 before:content-[''] before:absolute before:left-2.5 sm:before:left-3.5 before:top-2 before:bottom-2 before:w-[2px] before:bg-black/[0.08] dark:before:bg-white/[0.1]">
+              ${filtered.map(item => {
+                const isAch = item.category === 'achievements';
+                const meta = isAch
+                  ? { label: 'Achievement', badgeBg: 'bg-amber-500/10 text-amber-600 dark:text-amber-400', dot: 'bg-amber-500', icon: 'trophy' }
+                  : CATEGORY_META[item.category];
+                const clickFn = isAch ? `navigateTo('achievements')` : `openDailyDetail('${item.date}', '${item.category}')`;
+                return `
+                  <div class="relative">
+                    <span class="absolute -left-[21px] sm:-left-[25px] top-5 w-3 h-3 rounded-full ${meta.dot} ring-4 ring-[#F5F5F7] dark:ring-[#000000]"></span>
+                    <div onclick="${clickFn}" class="cursor-pointer bg-white dark:bg-[#1C1C1E] rounded-2xl p-4 sm:p-5 shadow-apple border border-black/[0.04] dark:border-white/[0.06] hover:border-[#0071E3]/40 transition">
+                      <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                        <div class="flex items-center gap-2">
+                          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-medium ${meta.badgeBg}">
+                            <i data-lucide="${meta.icon}" class="w-3 h-3"></i>
+                            ${meta.label}
+                          </span>
+                          ${item.meta ? `<span class="text-[11.5px] text-[#6E6E73] dark:text-[#98989D]">${escapeHTML(item.meta)}</span>` : ''}
+                        </div>
+                        <span class="text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D]">${formatFullDateWithDayID(item.date)}</span>
+                      </div>
+                      <h4 class="text-[15px] font-semibold">${escapeHTML(item.title)}</h4>
+                      ${item.description ? `<p class="text-[13px] text-[#6E6E73] dark:text-[#98989D] mt-1.5 line-clamp-3 whitespace-pre-line">${escapeHTML(item.description)}</p>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. VIEW 5: ACHIEVEMENT TRACKER
+    // =========================================================================
+    function renderAchievementsView() {
+      const list = (journalData.achievements || [])
+        .filter(a => {
+          if (uiState.achievementCategory !== 'all' && a.category !== uiState.achievementCategory) return false;
+          if (uiState.achievementYear !== 'all' && !(a.date || '').startsWith(String(uiState.achievementYear))) return false;
+          return true;
+        })
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      return `
+        <div class="space-y-6 animate-view">
+          <section class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-5 sm:p-6 shadow-apple border border-black/[0.04] dark:border-white/[0.06]">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
+              <div>
+                <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Achievement Tracker</h2>
+                <p class="text-[13px] text-[#6E6E73] dark:text-[#98989D]">Setiap langkah kecil maupun pencapaian besar layak dirayakan dan dikenang</p>
+              </div>
+              <button onclick="openAchievementModal()" class="px-4 py-2.5 rounded-2xl bg-[#0071E3] dark:bg-[#0A84FF] text-white text-[13px] font-medium shadow-sm flex items-center gap-2 self-start">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Tambah Pencapaian</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-black/[0.05] dark:border-white/[0.06]">
+              <div class="flex flex-wrap items-center gap-2">
+                <select onchange="uiState.achievementCategory=this.value; renderCurrentView()" class="px-3 py-2 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[12.5px] focus:outline-none">
+                  <option value="all" ${uiState.achievementCategory === 'all' ? 'selected' : ''}>Semua Kategori</option>
+                  ${ACHIEVEMENT_CATEGORIES.map(c => `<option value="${c}" ${uiState.achievementCategory === c ? 'selected' : ''}>${c}</option>`).join('')}
+                </select>
+                <select onchange="uiState.achievementYear=this.value; renderCurrentView()" class="px-3 py-2 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[12.5px] focus:outline-none">
+                  <option value="all" ${uiState.achievementYear === 'all' ? 'selected' : ''}>Semua Tahun</option>
+                  ${[...journalData.years].reverse().map(y => `<option value="${y}" ${String(uiState.achievementYear) === String(y) ? 'selected' : ''}>${y}</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="flex items-center gap-1 p-1 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E]">
+                <button onclick="uiState.achievementViewMode='grid'; renderCurrentView()" class="p-1.5 rounded-lg ${uiState.achievementViewMode === 'grid' ? 'bg-white dark:bg-[#1C1C1E] shadow-2xs text-[#0071E3]' : 'text-[#6E6E73]'}" title="Tampilan Kartu">
+                  <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                </button>
+                <button onclick="uiState.achievementViewMode='list'; renderCurrentView()" class="p-1.5 rounded-lg ${uiState.achievementViewMode === 'list' ? 'bg-white dark:bg-[#1C1C1E] shadow-2xs text-[#0071E3]' : 'text-[#6E6E73]'}" title="Tampilan Daftar">
+                  <i data-lucide="list" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          ${list.length === 0 ? `
+            <div class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-12 text-center shadow-apple border border-black/[0.04] dark:border-white/[0.06]">
+              <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="trophy" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-[16px] font-semibold">Belum ada pencapaian tercatat</h3>
+              <p class="text-[13px] text-[#6E6E73] dark:text-[#98989D] max-w-md mx-auto mt-1 mb-4">
+                Mulai dokumentasikan keberhasilan kecil maupun besar dalam hidup Anda.
+              </p>
+              <button onclick="openAchievementModal()" class="px-4 py-2 rounded-xl bg-[#0071E3] dark:bg-[#0A84FF] text-white text-[13px] font-medium">
+                Catat Pencapaian Pertama
+              </button>
+            </div>
+          ` : `
+            <div class="${uiState.achievementViewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 gap-4' : 'space-y-3'}">
+              ${list.map(ach => `
+                <div class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-5 shadow-apple border border-black/[0.04] dark:border-white/[0.06] flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[11px] font-semibold">
+                          ${escapeHTML(ach.category)}
+                        </span>
+                        ${ach.tier ? `<span class="px-2.5 py-1 rounded-lg bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[11px] font-medium text-[#6E6E73] dark:text-[#98989D]">${escapeHTML(ach.tier)}</span>` : ''}
+                      </div>
+                      <div class="flex items-center gap-1 shrink-0">
+                        <button onclick="openAchievementModal('${ach.id}')" class="p-1.5 rounded-xl text-[#6E6E73] hover:text-[#0071E3] hover:bg-[#F5F5F7] dark:hover:bg-[#2C2C2E]">
+                          <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button onclick="confirmDeleteAchievement('${ach.id}')" class="p-1.5 rounded-xl text-[#6E6E73] hover:text-red-500 hover:bg-[#F5F5F7] dark:hover:bg-[#2C2C2E]">
+                          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <h3 class="text-[16px] font-bold">${escapeHTML(ach.title)}</h3>
+                    ${ach.description ? `<p class="text-[13px] text-[#6E6E73] dark:text-[#98989D] mt-1.5 leading-relaxed whitespace-pre-line">${escapeHTML(ach.description)}</p>` : ''}
+                  </div>
+                  <div class="flex items-center gap-1.5 text-[12px] text-[#6E6E73] dark:text-[#98989D] pt-4 mt-4 border-t border-black/[0.04] dark:border-white/[0.06]">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                    <span>Tercapai pada ${formatDateID(ach.date)}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function openAchievementModal(achId = null) {
+      const existing = achId ? (journalData.achievements || []).find(a => a.id === achId) : null;
+      const modalCard = document.getElementById('appModalCard');
+
+      modalCard.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center">
+              <i data-lucide="trophy" class="w-4 h-4"></i>
+            </span>
+            <h3 class="text-[16px] font-bold">${existing ? 'Edit Pencapaian' : 'Tambah Pencapaian Baru'}</h3>
+          </div>
+          <button onclick="closeAppModal()" class="p-1.5 rounded-xl text-[#6E6E73] hover:bg-black/5 dark:hover:bg-white/10">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <form onsubmit="saveAchievementForm(event, ${achId ? `'${achId}'` : 'null'})" class="space-y-4">
+          <div>
+            <label class="block text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D] mb-1.5">Nama Pencapaian *</label>
+            <input id="achTitleInput" type="text" required value="${escapeHTML(existing?.title || '')}" placeholder="Misal: Menyelesaikan 1 buku bulan ini..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[14px] focus:outline-none focus:ring-2 focus:ring-[#0071E3]/40" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D] mb-1.5">Tanggal Pencapaian *</label>
+              <input id="achDateInput" type="date" required value="${escapeHTML(existing?.date || getWIBDateString())}" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[14px] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D] mb-1.5">Kategori</label>
+              <select id="achCatInput" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[14px] focus:outline-none">
+                ${ACHIEVEMENT_CATEGORIES.map(c => `<option value="${c}" ${existing?.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D] mb-1.5">Tingkat Pencapaian (Opsional)</label>
+            <select id="achTierInput" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[14px] focus:outline-none">
+              ${ACHIEVEMENT_TIERS.map(t => `<option value="${t}" ${existing?.tier === t ? 'selected' : ''}>${t}</option>`).join('')}
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D] mb-1.5">Deskripsi & Cerita Singkat</label>
+            <textarea id="achDescInput" rows="3" placeholder="Bagaimana proses mencapainya dan apa maknanya bagi Anda?" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[14px] focus:outline-none focus:ring-2 focus:ring-[#0071E3]/40">${escapeHTML(existing?.description || '')}</textarea>
+          </div>
+
+          <div class="flex items-center justify-end gap-2.5 pt-2">
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2.5 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[13px] font-medium">Batal</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#0071E3] dark:bg-[#0A84FF] text-white text-[13px] font-medium shadow-sm">Simpan</button>
+          </div>
+        </form>
+      `;
+
+      document.getElementById('appModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function saveAchievementForm(e, achId) {
+      e.preventDefault();
+      const title = document.getElementById('achTitleInput').value.trim();
+      const date = document.getElementById('achDateInput').value;
+      const category = document.getElementById('achCatInput').value;
+      const tier = document.getElementById('achTierInput').value;
+      const description = document.getElementById('achDescInput').value.trim();
+      if (!title || !date) return;
+
+      const yr = parseInt(date.split('-')[0], 10);
+      if (!isNaN(yr) && !journalData.years.includes(yr)) {
+        journalData.years.push(yr);
+        journalData.years.sort((a, b) => a - b);
+        populateYearSelectors();
+      }
+
+      if (achId) {
+        const idx = journalData.achievements.findIndex(a => a.id === achId);
+        if (idx !== -1) {
+          journalData.achievements[idx] = { ...journalData.achievements[idx], title, date, category, tier, description };
+        }
+      } else {
+        journalData.achievements.push({
+          id: generateId('ach'),
+          title,
+          date,
+          category,
+          tier,
+          description,
+          createdAt: new Date().toISOString()
+        });
+      }
+
+      saveJournalData(false);
+      closeAppModal();
+      renderCurrentView();
+    }
+
+    function confirmDeleteAchievement(achId) {
+      showConfirmModal(
+        'Hapus Pencapaian Ini?',
+        'Pencapaian yang dihapus tidak dapat dikembalikan.',
+        () => {
+          journalData.achievements = journalData.achievements.filter(a => a.id !== achId);
+          saveJournalData(false);
+          renderCurrentView();
+        }
+      );
+    }
+
+    // =========================================================================
+    // 11. VIEW 6: COMPLETE ANALYTICS (CHART.JS + REAL DATA INSIGHTS)
+    // =========================================================================
+    function renderAnalyticsView() {
+      const yr = uiState.activeYear;
+      const allMetrics = computeJournalMetrics(null);
+      const yrMetrics = computeJournalMetrics(yr);
+      const prevYrMetrics = computeJournalMetrics(yr - 1);
+
+      // Build factual reflection insights strictly from actual data
+      const insights = [];
+      if (yrMetrics.totalAllEntries >= 3) {
+        if (yrMetrics.mostActiveMonth) {
+          insights.push(`Bulan paling aktif menulis di tahun ${yr} adalah <strong>${yrMetrics.mostActiveMonth.monthName}</strong> (${yrMetrics.mostActiveMonth.activeDays} hari aktif).`);
+        }
+        if (yrMetrics.highestEntriesMonth) {
+          insights.push(`Jumlah catatan terbanyak terkumpul pada bulan <strong>${yrMetrics.highestEntriesMonth.monthName}</strong> (${yrMetrics.highestEntriesMonth.totalEntries} entri).`);
+        }
+        if (yrMetrics.topLessonCategory) {
+          insights.push(`Kategori pembelajaran yang paling sering Anda catat tahun ini adalah <strong>${yrMetrics.topLessonCategory.category}</strong> (${yrMetrics.topLessonCategory.count} catatan).`);
+        }
+        insights.push(`Sepanjang tahun ${yr}, Anda telah mendokumentasikan <strong>${yrMetrics.totalAchievements} pencapaian</strong> dan <strong>${yrMetrics.totalActivities} kegiatan</strong>.`);
+        if (prevYrMetrics.totalAllEntries > 0) {
+          const diff = yrMetrics.totalAllEntries - prevYrMetrics.totalAllEntries;
+          const status = diff >= 0 ? `bertambah ${diff} entri` : `berkurang ${Math.abs(diff)} entri`;
+          insights.push(`Dibandingkan tahun ${yr - 1} (${prevYrMetrics.totalAllEntries} entri), total dokumentasi tahun ${yr} ${status}.`);
+        }
+      }
+
+      return `
+        <div class="space-y-6 animate-view">
+          <!-- Header -->
+          <section class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-5 sm:p-6 shadow-apple border border-black/[0.04] dark:border-white/[0.06] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Analytics & Statistik Hidup</h2>
+              <p class="text-[13px] text-[#6E6E73] dark:text-[#98989D]">Dihitung secara otomatis dari data jurnal aktual Anda</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[12px] text-[#6E6E73] dark:text-[#98989D]">Tahun Analisis:</span>
+              <select onchange="setActiveYear(parseInt(this.value))" class="px-3.5 py-2 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[13px] font-semibold text-[#0071E3] dark:text-[#0A84FF] focus:outline-none">
+                ${[...journalData.years].reverse().map(y => `<option value="${y}" ${y === yr ? 'selected' : ''}>${y}</option>`).join('')}
+              </select>
+            </div>
+          </section>
+
+          <!-- Yearly Summary Cards -->
+          <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            ${[
+              { label: `Hari Aktif (${yr})`, val: yrMetrics.totalDaysWithEntries },
+              { label: `Aktivitas (${yr})`, val: yrMetrics.totalActivities },
+              { label: `Pelajaran (${yr})`, val: yrMetrics.totalLessons },
+              { label: `Hal Positif (${yr})`, val: yrMetrics.totalGood },
+              { label: `Tantangan (${yr})`, val: yrMetrics.totalBad },
+              { label: `Pencapaian (${yr})`, val: yrMetrics.totalAchievements }
+            ].map(c => `
+              <div class="bg-white dark:bg-[#1C1C1E] rounded-2xl p-4 shadow-apple border border-black/[0.04] dark:border-white/[0.06]">
+                <div class="text-2xl font-bold tracking-tight">${c.val}</div>
+                <div class="text-[11.5px] text-[#6E6E73] dark:text-[#98989D] mt-0.5">${c.label}</div>
+              </div>
+            `).join('')}
+          </section>
+
+          <!-- 4 Interactive Charts -->
+          <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Chart 1: Bar Chart Aktivitas Bulanan -->
+            <div class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-5 sm:p-6 shadow-apple border border-black/[0.04] dark:border-white/[0.06]">
+              <h3 class="text-[15px] font-semibold mb-1">Aktivitas Bulanan (${yr})</h3>
+              <p class="text-[12px] text-[#6E6E73] dark:text-[#98989D] mb-4">Jumlah kegiatan tercatat setiap bulan</p>
+              <div class="relative h-60 w-full">
+                <canvas id="chartMonthlyActivities"></canvas>
+              </div>
+            </div>
+
+            <!-- Chart 2: Line Chart Tren Total Catatan -->
+            <div class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-5 sm:p-6 shadow-apple border border-black/[0.04] dark:border-white/[0.06]">
+              <h3 class="text-[15px] font-semibold mb-1">Tren Dokumentasi Bulanan (${yr})</h3>
+              <p class="text-[12px] text-[#6E6E73] dark:text-[#98989D] mb-4">Total seluruh entri jurnal per bulan</p>
+              <div class="relative h-60 w-full">
+                <canvas id="chartMonthlyTrend"></canvas>
+              </div>
+            </div>
+
+            <!-- Chart 3: Donut Chart Distribusi Kategori -->
+            <div class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-5 sm:p-6 shadow-apple border border-black/[0.04] dark:border-white/[0.06]">
+              <h3 class="text-[15px] font-semibold mb-1">Distribusi Kategori (${yr})</h3>
+              <p class="text-[12px] text-[#6E6E73] dark:text-[#98989D] mb-4">Proporsi entri berdasarkan kategori jurnal</p>
+              <div class="relative h-60 w-full flex items-center justify-center">
+                ${yrMetrics.totalAllEntries === 0
+                  ? `<p class="text-[13px] text-[#6E6E73] dark:text-[#98989D]">Belum ada data untuk tahun ${yr}</p>`
+                  : `<canvas id="chartCategoryDonut"></canvas>`}
+              </div>
+            </div>
+
+            <!-- Chart 4: Comparison Chart Good Things vs Challenges -->
+            <div class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-5 sm:p-6 shadow-apple border border-black/[0.04] dark:border-white/[0.06]">
+              <h3 class="text-[15px] font-semibold mb-1">Pengalaman Positif vs Tantangan (${yr})</h3>
+              <p class="text-[12px] text-[#6E6E73] dark:text-[#98989D] mb-4">Perbandingan catatan Good Things dan Challenges per bulan</p>
+              <div class="relative h-60 w-full">
+                <canvas id="chartGoodVsBad"></canvas>
+              </div>
+            </div>
+          </section>
+
+          <!-- Automated Factual Reflection Insights -->
+          <section class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-5 sm:p-6 shadow-apple border border-black/[0.04] dark:border-white/[0.06]">
+            <div class="flex items-center gap-2.5 mb-3">
+              <div class="w-8 h-8 rounded-xl bg-[#0071E3]/10 dark:bg-[#0A84FF]/15 text-[#0071E3] dark:text-[#0A84FF] flex items-center justify-center">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+              </div>
+              <h3 class="text-[16px] font-semibold">Reflection Insights (${yr})</h3>
+            </div>
+
+            ${insights.length === 0 ? `
+              <div class="p-4 rounded-2xl bg-[#F5F5F7]/80 dark:bg-[#2C2C2E]/60 text-[13px] text-[#6E6E73] dark:text-[#98989D]">
+                Data belum mencukupi untuk analisis mendalam pada tahun ${yr}. Tambahkan minimal 3 catatan untuk melihat ringkasan otomatis.
+              </div>
+            ` : `
+              <ul class="space-y-2.5 text-[13.5px] leading-relaxed">
+                ${insights.map(text => `
+                  <li class="flex items-start gap-2.5 p-3 rounded-2xl bg-[#F5F5F7]/70 dark:bg-[#2C2C2E]/60">
+                    <i data-lucide="check" class="w-4 h-4 text-[#0071E3] dark:text-[#0A84FF] shrink-0 mt-0.5"></i>
+                    <span>${text}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            `}
+          </section>
+
+          <!-- Monthly Breakdown Table -->
+          <section class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-5 sm:p-6 shadow-apple border border-black/[0.04] dark:border-white/[0.06] overflow-x-auto">
+            <h3 class="text-[16px] font-semibold mb-4">Rincian Bulanan Tahun ${yr} (Total Keseluruhan Waktu: ${allMetrics.totalAllEntries} Entri)</h3>
+            <table class="w-full text-left border-collapse text-[12.5px]">
+              <thead>
+                <tr class="border-b border-black/[0.06] dark:border-white/[0.08] text-[#6E6E73] dark:text-[#98989D]">
+                  <th class="py-2.5 pr-4 font-semibold">Bulan</th>
+                  <th class="py-2.5 px-2 font-semibold text-center">Hari Aktif</th>
+                  <th class="py-2.5 px-2 font-semibold text-center">Aktivitas</th>
+                  <th class="py-2.5 px-2 font-semibold text-center">Pelajaran</th>
+                  <th class="py-2.5 px-2 font-semibold text-center">Hal Positif</th>
+                  <th class="py-2.5 px-2 font-semibold text-center">Tantangan</th>
+                  <th class="py-2.5 pl-2 font-semibold text-center">Pencapaian</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-black/[0.04] dark:divide-white/[0.05]">
+                ${yrMetrics.monthlyStats.map(ms => `
+                  <tr class="hover:bg-[#F5F5F7]/50 dark:hover:bg-[#2C2C2E]/40">
+                    <td class="py-2.5 pr-4 font-medium">${ms.monthName}</td>
+                    <td class="py-2.5 px-2 text-center">${ms.activeDays}</td>
+                    <td class="py-2.5 px-2 text-center">${ms.activities}</td>
+                    <td class="py-2.5 px-2 text-center">${ms.lessons}</td>
+                    <td class="py-2.5 px-2 text-center text-emerald-600 dark:text-emerald-400">${ms.good}</td>
+                    <td class="py-2.5 px-2 text-center text-amber-600 dark:text-amber-400">${ms.bad}</td>
+                    <td class="py-2.5 pl-2 text-center font-semibold">${ms.achievements}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </section>
+        </div>
+      `;
+    }
+
+    function destroyActiveCharts() {
+      activeCharts.forEach(c => {
+        try { c.destroy(); } catch (e) {}
+      });
+      activeCharts = [];
+    }
+
+    function renderAnalyticsCharts() {
+      destroyActiveCharts();
+      if (typeof Chart === 'undefined') return;
+
+      const yr = uiState.activeYear;
+      const metrics = computeJournalMetrics(yr);
+      const isDark = document.documentElement.classList.contains('dark');
+      const gridColor = isDark ? 'rgba(255, 255, 255, 0.07)' : 'rgba(0, 0, 0, 0.05)';
+      const tickColor = isDark ? '#98989D' : '#6E6E73';
+      const labels = metrics.monthlyStats.map(m => m.monthShort);
+
+      const commonOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            labels: { color: tickColor, font: { family: 'Inter', size: 11 } }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: tickColor, font: { family: 'Inter', size: 11 } }
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: gridColor },
+            ticks: { color: tickColor, precision: 0, font: { family: 'Inter', size: 11 } }
+          }
+        }
+      };
+
+      // 1. Bar Chart: Monthly Activities
+      const ctx1 = document.getElementById('chartMonthlyActivities');
+      if (ctx1) {
+        activeCharts.push(new Chart(ctx1, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Aktivitas',
+              data: metrics.monthlyStats.map(m => m.activities),
+              backgroundColor: isDark ? '#0A84FF' : '#0071E3',
+              borderRadius: 8
+            }]
+          },
+          options: commonOptions
+        }));
+      }
+
+      // 2. Line Chart: Monthly Total Entries Trend
+      const ctx2 = document.getElementById('chartMonthlyTrend');
+      if (ctx2) {
+        activeCharts.push(new Chart(ctx2, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Total Catatan',
+              data: metrics.monthlyStats.map(m => m.totalEntries),
+              borderColor: '#AF52DE',
+              backgroundColor: 'rgba(175, 82, 222, 0.12)',
+              fill: true,
+              tension: 0.35,
+              pointRadius: 3.5
+            }]
+          },
+          options: commonOptions
+        }));
+      }
+
+      // 3. Donut Chart: Category Distribution
+      const ctx3 = document.getElementById('chartCategoryDonut');
+      if (ctx3 && metrics.totalAllEntries > 0) {
+        activeCharts.push(new Chart(ctx3, {
+          type: 'doughnut',
+          data: {
+            labels: ['Activities', 'Lessons', 'Good Things', 'Challenges', 'Free Notes', 'Achievements'],
+            datasets: [{
+              data: [
+                metrics.totalActivities,
+                metrics.totalLessons,
+                metrics.totalGood,
+                metrics.totalBad,
+                metrics.totalFreeNotes,
+                metrics.totalAchievements
+              ],
+              backgroundColor: ['#0071E3', '#AF52DE', '#34C759', '#FF9500', '#8E8E93', '#FFCC00'],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '64%',
+            plugins: {
+              legend: {
+                position: 'right',
+                labels: { color: tickColor, boxWidth: 10, font: { family: 'Inter', size: 11 } }
+              }
+            }
+          }
+        }));
+      }
+
+      // 4. Grouped Bar Comparison: Good Things vs Challenges
+      const ctx4 = document.getElementById('chartGoodVsBad');
+      if (ctx4) {
+        activeCharts.push(new Chart(ctx4, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Hal Positif',
+                data: metrics.monthlyStats.map(m => m.good),
+                backgroundColor: '#34C759',
+                borderRadius: 6
+              },
+              {
+                label: 'Tantangan',
+                data: metrics.monthlyStats.map(m => m.bad),
+                backgroundColor: '#FF9500',
+                borderRadius: 6
+              }
+            ]
+          },
+          options: commonOptions
+        }));
+      }
+    }
+
+    // =========================================================================
+    // 12. VIEW 7: MULTI-YEAR ARCHIVE & MONTHLY REFLECTIONS
+    // =========================================================================
+    function renderArchiveView() {
+      const yr = uiState.activeYear;
+      const metrics = computeJournalMetrics(yr);
+
+      return `
+        <div class="space-y-6 animate-view">
+          <!-- Year Switcher & Custom Year Adder -->
+          <section class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-5 sm:p-6 shadow-apple border border-black/[0.04] dark:border-white/[0.06]">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
+              <div>
+                <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Arsip Tahunan (${yr})</h2>
+                <p class="text-[13px] text-[#6E6E73] dark:text-[#98989D]">Buka kembali arsip perjalanan masa lalu dan tulis refleksi bulanan Anda</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="openAddYearModal()" class="px-3.5 py-2 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[12.5px] font-medium hover:opacity-85 flex items-center gap-1.5">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  <span>Tambah Tahun</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Year Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              ${[...journalData.years].reverse().map(y => `
+                <button onclick="setActiveYear(${y})" class="px-4 py-2 rounded-2xl text-[13px] font-semibold transition ${
+                  y === yr
+                    ? 'bg-[#0071E3] dark:bg-[#0A84FF] text-white shadow-xs'
+                    : 'bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[#6E6E73] dark:text-[#98989D] hover:text-[#1D1D1F] dark:hover:text-white'
+                }">
+                  Tahun ${y}
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Quick Links to Year's Calendar & Timeline -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-5 border-t border-black/[0.05] dark:border-white/[0.06]">
+              <div class="p-3.5 rounded-2xl bg-[#F5F5F7]/70 dark:bg-[#2C2C2E]/60">
+                <div class="text-xl font-bold">${metrics.totalDaysWithEntries}</div>
+                <div class="text-[11.5px] text-[#6E6E73] dark:text-[#98989D]">Hari Tercatat</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[#F5F5F7]/70 dark:bg-[#2C2C2E]/60">
+                <div class="text-xl font-bold">${metrics.totalAllEntries}</div>
+                <div class="text-[11.5px] text-[#6E6E73] dark:text-[#98989D]">Total Catatan</div>
+              </div>
+              <button onclick="uiState.calendarYear=${yr}; navigateTo('calendar')" class="p-3.5 rounded-2xl bg-[#0071E3]/10 dark:bg-[#0A84FF]/15 text-[#0071E3] dark:text-[#0A84FF] text-left flex flex-col justify-between hover:opacity-90 transition">
+                <i data-lucide="calendar" class="w-4 h-4 mb-1"></i>
+                <span class="text-[12.5px] font-semibold">Kalender ${yr} →</span>
+              </button>
+              <button onclick="uiState.timelineYear='${yr}'; navigateTo('timeline')" class="p-3.5 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 text-left flex flex-col justify-between hover:opacity-90 transition">
+                <i data-lucide="clock" class="w-4 h-4 mb-1"></i>
+                <span class="text-[12.5px] font-semibold">Timeline ${yr} →</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 12-Month Reflections Grid -->
+          <section>
+            <h3 class="text-[16px] font-semibold mb-3 px-1">Refleksi Bulanan Tahun ${yr}</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${metrics.monthlyStats.map(ms => {
+                const ymKey = `${yr}-${String(ms.monthIndex + 1).padStart(2, '0')}`;
+                const ref = journalData.monthlyReflections?.[ymKey];
+                const hasRef = ref && (ref.highlight || ref.lesson || ref.gratitude || ref.nextFocus);
+                return `
+                  <div class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-5 shadow-apple border border-black/[0.04] dark:border-white/[0.06] flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between mb-2">
+                        <h4 class="text-[16px] font-bold">${ms.monthName}</h4>
+                        <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[#6E6E73] dark:text-[#98989D]">
+                          ${ms.activeDays} hari • ${ms.totalEntries} entri
+                        </span>
+                      </div>
+
+                      ${hasRef ? `
+                        <div class="space-y-2 mt-3 text-[12.5px]">
+                          ${ref.highlight ? `<div><span class="font-semibold text-[#0071E3] dark:text-[#0A84FF]">Sorotan:</span> <span class="text-[#6E6E73] dark:text-[#98989D] line-clamp-2">${escapeHTML(ref.highlight)}</span></div>` : ''}
+                          ${ref.lesson ? `<div><span class="font-semibold text-purple-600 dark:text-purple-400">Pelajaran:</span> <span class="text-[#6E6E73] dark:text-[#98989D] line-clamp-2">${escapeHTML(ref.lesson)}</span></div>` : ''}
+                        </div>
+                      ` : `
+                        <p class="text-[12.5px] text-[#6E6E73] dark:text-[#98989D] mt-2">
+                          Belum ada refleksi bulanan yang ditulis untuk ${ms.monthName} ${yr}.
+                        </p>
+                      `}
+                    </div>
+
+                    <button onclick="openMonthlyReflectionModal('${ymKey}', '${ms.monthName} ${yr}')" class="mt-4 w-full py-2 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] hover:bg-[#0071E3] hover:text-white dark:hover:bg-[#0A84FF] text-[12.5px] font-medium transition">
+                      ${hasRef ? 'Edit Refleksi Bulanan' : '+ Tulis Refleksi Bulanan'}
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function openAddYearModal() {
+      const modalCard = document.getElementById('appModalCard');
+      modalCard.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-[16px] font-bold">Tambah Tahun Jurnal</h3>
+          <button onclick="closeAppModal()" class="p-1.5 rounded-xl text-[#6E6E73]"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <form onsubmit="submitAddYear(event)" class="space-y-4">
+          <div>
+            <label class="block text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D] mb-1.5">Masukkan Tahun (Misal: 2023 atau 2028)</label>
+            <input id="newYearInput" type="number" min="1950" max="2100" required value="${uiState.activeYear + 1}" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[14px] focus:outline-none" />
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[13px]">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-[#0071E3] text-white text-[13px] font-medium">Tambahkan</button>
+          </div>
+        </form>
+      `;
+      document.getElementById('appModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function submitAddYear(e) {
+      e.preventDefault();
+      const y = parseInt(document.getElementById('newYearInput').value, 10);
+      if (isNaN(y)) return;
+      if (!journalData.years.includes(y)) {
+        journalData.years.push(y);
+        journalData.years.sort((a, b) => a - b);
+        saveJournalData(false);
+      }
+      closeAppModal();
+      setActiveYear(y);
+    }
+
+    function openMonthlyReflectionModal(ymKey, label) {
+      const ref = journalData.monthlyReflections?.[ymKey] || {};
+      const modalCard = document.getElementById('appModalCard');
+      modalCard.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-[16px] font-bold">Refleksi Bulanan</h3>
+            <p class="text-[12px] text-[#6E6E73] dark:text-[#98989D]">${label}</p>
+          </div>
+          <button onclick="closeAppModal()" class="p-1.5 rounded-xl text-[#6E6E73]"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+
+        <form onsubmit="saveMonthlyReflectionForm(event, '${ymKey}')" class="space-y-3.5">
+          <div>
+            <label class="block text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D] mb-1">Sorotan Utama Bulan Ini</label>
+            <textarea id="refHighlight" rows="2" placeholder="Peristiwa atau momen paling berkesan..." class="w-full px-3.5 py-2 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[13.5px] focus:outline-none">${escapeHTML(ref.highlight || '')}</textarea>
+          </div>
+          <div>
+            <label class="block text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D] mb-1">Pelajaran Terbesar</label>
+            <textarea id="refLesson" rows="2" placeholder="Apa hal terpenting yang Anda pelajari bulan ini?" class="w-full px-3.5 py-2 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[13.5px] focus:outline-none">${escapeHTML(ref.lesson || '')}</textarea>
+          </div>
+          <div>
+            <label class="block text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D] mb-1">Hal yang Disyukuri</label>
+            <textarea id="refGratitude" rows="2" placeholder="Keberuntungan, dukungan orang sekitar, kesehatan..." class="w-full px-3.5 py-2 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[13.5px] focus:outline-none">${escapeHTML(ref.gratitude || '')}</textarea>
+          </div>
+          <div>
+            <label class="block text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D] mb-1">Fokus Bulan Berikutnya</label>
+            <textarea id="refNextFocus" rows="2" placeholder="Langkah perbaikan atau target ke depan..." class="w-full px-3.5 py-2 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[13.5px] focus:outline-none">${escapeHTML(ref.nextFocus || '')}</textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[13px]">Batal</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-[#0071E3] dark:bg-[#0A84FF] text-white text-[13px] font-medium">Simpan Refleksi</button>
+          </div>
+        </form>
+      `;
+      document.getElementById('appModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function saveMonthlyReflectionForm(e, ymKey) {
+      e.preventDefault();
+      if (!journalData.monthlyReflections) journalData.monthlyReflections = {};
+      journalData.monthlyReflections[ymKey] = {
+        highlight: document.getElementById('refHighlight').value.trim(),
+        lesson: document.getElementById('refLesson').value.trim(),
+        gratitude: document.getElementById('refGratitude').value.trim(),
+        nextFocus: document.getElementById('refNextFocus').value.trim(),
+        updatedAt: new Date().toISOString()
+      };
+      saveJournalData(false);
+      closeAppModal();
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 13. VIEW 8: SETTINGS, BACKUP & RESTORE
+    // =========================================================================
+    function renderSettingsView() {
+      const metrics = computeJournalMetrics(null);
+      return `
+        <div class="space-y-6 animate-view max-w-3xl">
+          <section class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-5 sm:p-6 shadow-apple border border-black/[0.04] dark:border-white/[0.06]">
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Pengaturan & Backup Data</h2>
+            <p class="text-[13px] text-[#6E6E73] dark:text-[#98989D] mt-0.5">Kelola preferensi tampilan, pencadangan JSON, dan keamanan data lokal Anda</p>
+          </section>
+
+          <!-- Local Storage Info Banner -->
+          <section class="p-4 sm:p-5 rounded-3xl bg-blue-500/[0.08] dark:bg-[#0A84FF]/[0.12] border border-[#0071E3]/20 flex items-start gap-3.5">
+            <i data-lucide="info" class="w-5 h-5 text-[#0071E3] dark:text-[#0A84FF] shrink-0 mt-0.5"></i>
+            <div class="text-[13px] leading-relaxed">
+              <strong class="font-semibold block mb-0.5">Penyimpanan Lokal & Offline-First</strong>
+              Seluruh catatan jurnal Anda disimpan secara otomatis di <strong>Local Storage browser pada perangkat ini</strong> tanpa dikirim ke server mana pun. Data tidak akan hilang saat browser ditutup atau direfresh, namun hanya tersedia di perangkat/browser ini kecuali Anda mengunduh file backup JSON secara manual.
+            </div>
+          </section>
+
+          <!-- Appearance -->
+          <section class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-5 sm:p-6 shadow-apple border border-black/[0.04] dark:border-white/[0.06] flex items-center justify-between gap-4">
+            <div>
+              <h3 class="text-[15px] font-semibold">Mode Tampilan (Dark Mode)</h3>
+              <p class="text-[12.5px] text-[#6E6E73] dark:text-[#98989D]">Sesuaikan kenyamanan membaca pada siang atau malam hari</p>
+            </div>
+            <button onclick="toggleDarkMode()" class="px-4 py-2 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[13px] font-medium flex items-center gap-2">
+              <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+              <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+              <span>Ganti Tema</span>
+            </button>
+          </section>
+
+          <!-- Export Backup -->
+          <section class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-5 sm:p-6 shadow-apple border border-black/[0.04] dark:border-white/[0.06] space-y-4">
+            <div>
+              <h3 class="text-[15px] font-semibold">Export Backup (Unduh File JSON)</h3>
+              <p class="text-[12.5px] text-[#6E6E73] dark:text-[#98989D]">Simpan salinan perjalanan hidup Anda (${metrics.totalAllEntries} total catatan) ke penyimpanan perangkat</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button onclick="exportBackupJSON('all')" class="px-4 py-2.5 rounded-2xl bg-[#0071E3] dark:bg-[#0A84FF] text-white text-[13px] font-medium flex items-center justify-center gap-2 shadow-xs">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Export Seluruh Jurnal (JSON)</span>
+              </button>
+
+              <div class="flex items-center gap-2">
+                <select id="exportYearSelect" class="px-3 py-2.5 rounded-2xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[13px] font-semibold focus:outline-none">
+                  ${[...journalData.years].reverse().map(y => `<option value="${y}">${y}</option>`).join('')}
+                </select>
+                <button onclick="exportBackupJSON(document.getElementById('exportYearSelect').value)" class="px-4 py-2.5 rounded-2xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[13px] font-medium flex items-center gap-2 hover:opacity-85">
+                  <i data-lucide="file-down" class="w-4 h-4"></i>
+                  <span>Export Per Tahun</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Import Restore -->
+          <section class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-5 sm:p-6 shadow-apple border border-black/[0.04] dark:border-white/[0.06] space-y-4">
+            <div>
+              <h3 class="text-[15px] font-semibold">Import & Restore Data</h3>
+              <p class="text-[12.5px] text-[#6E6E73] dark:text-[#98989D]">Pulihkan jurnal dari file backup <code>.json</code> yang valid</p>
+            </div>
+            <div>
+              <input id="importJsonFileInput" type="file" accept=".json,application/json" onchange="handleImportFileSelect(event)" class="hidden" />
+              <button onclick="document.getElementById('importJsonFileInput').click()" class="px-4 py-2.5 rounded-2xl bg-[#F5F5F7] dark:bg-[#2C2C2E] hover:opacity-85 text-[13px] font-medium flex items-center gap-2">
+                <i data-lucide="upload" class="w-4 h-4"></i>
+                <span>Pilih File Backup JSON</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Danger Zone: Reset All Data -->
+          <section class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-5 sm:p-6 shadow-apple border border-red-500/20 space-y-3">
+            <h3 class="text-[15px] font-semibold text-red-600 dark:text-red-400">Reset Seluruh Data</h3>
+            <p class="text-[12.5px] text-[#6E6E73] dark:text-[#98989D]">
+              Menghapus seluruh catatan harian, pencapaian, dan refleksi bulanan secara permanen dari perangkat ini. Pastikan Anda telah mengunduh backup JSON terlebih dahulu.
+            </p>
+            <button onclick="initiateDoubleResetConfirm()" class="px-4 py-2 rounded-xl bg-red-500/10 hover:bg-red-500 hover:text-white text-red-600 dark:text-red-400 text-[13px] font-medium transition">
+              Hapus Semua Data Jurnal
+            </button>
+          </section>
+        </div>
+      `;
+    }
+
+    function exportBackupJSON(scope) {
+      const todayStr = getWIBDateString();
+      let payload;
+      let filename;
+
+      if (scope === 'all') {
+        payload = {
+          appName: 'My Life Journal',
+          exportedAt: new Date().toISOString(),
+          ...journalData
+        };
+        filename = `my-life-journal-semua-${todayStr}.json`;
+      } else {
+        const yrPrefix = `${scope}-`;
+        const filteredDays = {};
+        Object.entries(journalData.days).forEach(([d, val]) => {
+          if (d.startsWith(yrPrefix)) filteredDays[d] = val;
+        });
+        const filteredAchievements = (journalData.achievements || []).filter(a => (a.date || '').startsWith(yrPrefix));
+        const filteredReflections = {};
+        Object.entries(journalData.monthlyReflections || {}).forEach(([ym, val]) => {
+          if (ym.startsWith(yrPrefix)) filteredReflections[ym] = val;
+        });
+        payload = {
+          appName: 'My Life Journal',
+          schemaVersion: 1,
+          exportedAt: new Date().toISOString(),
+          years: [parseInt(scope, 10)],
+          days: filteredDays,
+          achievements: filteredAchievements,
+          monthlyReflections: filteredReflections
+        };
+        filename = `my-life-journal-${scope}-${todayStr}.json`;
+      }
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Backup berhasil diunduh: ${filename}`);
+    }
+
+    function handleImportFileSelect(e) {
+      const file = e.target.files?.[0];
+      e.target.value = '';
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          // Strict structural validation
+          if (!parsed || typeof parsed !== 'object' || typeof parsed.days !== 'object' || Array.isArray(parsed.days)) {
+            showToast('Format file backup JSON tidak valid atau rusak.', 'error');
+            return;
+          }
+          if (parsed.achievements && !Array.isArray(parsed.achievements)) {
+            showToast('Struktur data pencapaian dalam file tidak valid.', 'error');
+            return;
+          }
+
+          const importedDayCount = Object.keys(parsed.days).length;
+          const importedAchCount = (parsed.achievements || []).length;
+
+          const modalCard = document.getElementById('appModalCard');
+          modalCard.innerHTML = `
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-[16px] font-bold">Konfirmasi Restore Backup</h3>
+              <button onclick="closeAppModal()" class="p-1.5 rounded-xl text-[#6E6E73]"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <p class="text-[13px] text-[#6E6E73] dark:text-[#98989D] leading-relaxed mb-4">
+              File backup valid ditemukan berisi <strong>${importedDayCount} hari jurnal</strong> dan <strong>${importedAchCount} pencapaian</strong>. Pilih metode pemulihan data:
+            </p>
+            <div class="space-y-2.5">
+              <button id="btnMergeImport" class="w-full p-3.5 rounded-2xl bg-[#0071E3] dark:bg-[#0A84FF] text-white text-left">
+                <div class="text-[13.5px] font-semibold">Gabungkan Data (Merge)</div>
+                <div class="text-[11.5px] opacity-85">Menambahkan data baru dari backup tanpa menghapus catatan yang sudah ada</div>
+              </button>
+              <button id="btnReplaceImport" class="w-full p-3.5 rounded-2xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-left hover:ring-1 hover:ring-amber-500">
+                <div class="text-[13.5px] font-semibold text-amber-600 dark:text-amber-400">Ganti Semua Data (Replace)</div>
+                <div class="text-[11.5px] text-[#6E6E73] dark:text-[#98989D]">Menimpa seluruh data saat ini dengan isi file backup</div>
+              </button>
+            </div>
+          `;
+          document.getElementById('appModal').classList.remove('hidden');
+          lucide.createIcons();
+
+          document.getElementById('btnMergeImport').onclick = () => executeRestore(parsed, 'merge');
+          document.getElementById('btnReplaceImport').onclick = () => executeRestore(parsed, 'replace');
+        } catch (err) {
+          showToast('Gagal membaca file JSON. Pastikan file tidak rusak.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function executeRestore(parsed, mode) {
+      if (mode === 'replace') {
+        const fresh = createDefaultState();
+        journalData = {
+          ...fresh,
+          days: parsed.days || {},
+          achievements: parsed.achievements || [],
+          monthlyReflections: parsed.monthlyReflections || {},
+          years: Array.from(new Set([...(parsed.years || []), ...fresh.years])).sort((a, b) => a - b)
+        };
+      } else {
+        // Merge safely by ID
+        Object.entries(parsed.days || {}).forEach(([dateStr, impDay]) => {
+          const curDay = ensureDayRecord(dateStr);
+          ['activities', 'lessons', 'good', 'bad'].forEach(cat => {
+            const existingIds = new Set((curDay[cat] || []).map(x => x.id));
+            (impDay[cat] || []).forEach(item => {
+              if (item && item.title && !existingIds.has(item.id)) {
+                curDay[cat].push(item);
+              }
+            });
+          });
+          if (impDay.freeNote && impDay.freeNote.trim()) {
+            if (!curDay.freeNote || !curDay.freeNote.trim()) {
+              curDay.freeNote = impDay.freeNote;
+              curDay.freeNoteUpdatedAt = impDay.freeNoteUpdatedAt || '';
+            } else if (curDay.freeNote.trim() !== impDay.freeNote.trim()) {
+              curDay.freeNote = `${curDay.freeNote}\n\n---\n\n${impDay.freeNote}`;
+            }
+          }
+        });
+
+        const existingAchIds = new Set((journalData.achievements || []).map(a => a.id));
+        (parsed.achievements || []).forEach(ach => {
+          if (ach && ach.title && !existingAchIds.has(ach.id)) {
+            journalData.achievements.push(ach);
+          }
+        });
+
+        journalData.monthlyReflections = {
+          ...(parsed.monthlyReflections || {}),
+          ...(journalData.monthlyReflections || {})
+        };
+      }
+
+      populateYearSelectors();
+      saveJournalData(true);
+      closeAppModal();
+      showToast(mode === 'replace' ? 'Data berhasil diganti dari backup' : 'Data berhasil digabungkan');
+      renderCurrentView();
+    }
+
+    function initiateDoubleResetConfirm() {
+      showConfirmModal(
+        'Konfirmasi Reset Data (1/2)',
+        'Apakah Anda yakin ingin menghapus seluruh data jurnal dari browser ini?',
+        () => {
+          setTimeout(() => {
+            showConfirmModal(
+              'Peringatan Terakhir (2/2)',
+              'Tindakan ini permanen dan tidak bisa dibatalkan. Klik Konfirmasi untuk menghapus semua data.',
+              () => {
+                journalData = createDefaultState();
+                saveJournalData(true);
+                populateYearSelectors();
+                showToast('Seluruh data jurnal telah direset');
+                navigateTo('dashboard');
+              }
+            );
+          }, 150);
+        }
+      );
+    }
+
+    // =========================================================================
+    // 14. GLOBAL SEARCH MODAL
+    // =========================================================================
+    function openSearchModal() {
+      const yearSel = document.getElementById('searchFilterYear');
+      const monthSel = document.getElementById('searchFilterMonth');
+
+      yearSel.innerHTML = `<option value="all">Semua Tahun</option>` +
+        [...journalData.years].reverse().map(y => `<option value="${y}">${y}</option>`).join('');
+
+      monthSel.innerHTML = `<option value="all">Semua Bulan</option>` +
+        MONTHS_ID.map((m, idx) => `<option value="${idx + 1}">${m}</option>`).join('');
+
+      document.getElementById('searchModal').classList.remove('hidden');
+      runGlobalSearch();
+      setTimeout(() => document.getElementById('globalSearchInput')?.focus(), 50);
+    }
+
+    function closeSearchModal() {
+      document.getElementById('searchModal').classList.add('hidden');
+    }
+
+    function runGlobalSearch() {
+      const q = (document.getElementById('globalSearchInput')?.value || '').trim().toLowerCase();
+      const cat = document.getElementById('searchFilterCategory')?.value || 'all';
+      const yr = document.getElementById('searchFilterYear')?.value || 'all';
+      const mo = document.getElementById('searchFilterMonth')?.value || 'all';
+      const exactDate = document.getElementById('searchFilterDate')?.value || '';
+
+      const results = getAllEntriesFlattened().filter(item => {
+        if (cat !== 'all' && item.category !== cat) return false;
+        const [iy, im] = item.date.split('-');
+        if (yr !== 'all' && iy !== yr) return false;
+        if (mo !== 'all' && parseInt(im, 10) !== parseInt(mo, 10)) return false;
+        if (exactDate && item.date !== exactDate) return false;
+        if (q) {
+          const hay = `${item.title} ${item.description} ${item.meta} ${formatDateID(item.date)}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('globalSearchResults');
+      if (results.length === 0) {
+        container.innerHTML = `
+          <div class="py-10 text-center text-[13px] text-[#6E6E73] dark:text-[#98989D]">
+            Tidak ditemukan catatan yang sesuai dengan filter pencarian.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = results.slice(0, 40).map(item => {
+        const isAch = item.category === 'achievements';
+        const meta = isAch
+          ? { short: 'Achievement', badgeBg: 'bg-amber-500/10 text-amber-600 dark:text-amber-400' }
+          : CATEGORY_META[item.category];
+        const onClickCode = isAch
+          ? `closeSearchModal(); navigateTo('achievements')`
+          : `closeSearchModal(); openDailyDetail('${item.date}', '${item.category}')`;
+
+        return `
+          <div onclick="${onClickCode}" class="cursor-pointer p-3 rounded-2xl hover:bg-[#F5F5F7] dark:hover:bg-[#2C2C2E] transition flex items-start justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 mb-0.5">
+                <span class="text-[10.5px] font-semibold px-2 py-0.5 rounded-md ${meta.badgeBg}">${meta.short}</span>
+                <span class="text-[11px] text-[#6E6E73] dark:text-[#98989D]">${formatDateID(item.date)}</span>
+              </div>
+              <div class="text-[13.5px] font-semibold truncate">${escapeHTML(item.title)}</div>
+              ${item.description ? `<p class="text-[12px] text-[#6E6E73] dark:text-[#98989D] line-clamp-1 mt-0.5">${escapeHTML(item.description)}</p>` : ''}
+            </div>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#6E6E73] shrink-0 mt-1"></i>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 15. MODAL HELPERS & KEYBOARD SHORTCUTS
+    // =========================================================================
+    function closeAppModal() {
+      document.getElementById('appModal').classList.add('hidden');
+    }
+
+    function showConfirmModal(title, message, onConfirm) {
+      const modalCard = document.getElementById('appModalCard');
+      modalCard.innerHTML = `
+        <h3 class="text-[16px] font-bold mb-2">${escapeHTML(title)}</h3>
+        <p class="text-[13px] text-[#6E6E73] dark:text-[#98989D] leading-relaxed mb-5">${escapeHTML(message)}</p>
+        <div class="flex justify-end gap-2.5">
+          <button onclick="closeAppModal()" class="px-4 py-2 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[13px] font-medium">Batal</button>
+          <button id="confirmModalActionBtn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-[13px] font-medium">Konfirmasi</button>
+        </div>
+      `;
+      document.getElementById('appModal').classList.remove('hidden');
+      document.getElementById('confirmModalActionBtn').onclick = () => {
+        closeAppModal();
+        onConfirm();
+      };
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openSearchModal();
+      } else if (e.key === 'Escape') {
+        closeSearchModal();
+        closeAppModal();
+      }
+    });
+
+    // =========================================================================
+    // 16. MAIN RENDER DISPATCHER & INITIALIZATION
+    // =========================================================================
+    function renderCurrentView() {
+      destroyActiveCharts();
+      const container = document.getElementById('appContent');
+
+      switch (uiState.currentView) {
+        case 'dashboard':
+          container.innerHTML = renderDashboardView();
+          break;
+        case 'daily':
+          container.innerHTML = renderDailyJournalView();
+          break;
+        case 'calendar':
+          container.innerHTML = renderCalendarView();
+          break;
+        case 'timeline':
+          container.innerHTML = renderTimelineView();
+          break;
+        case 'achievements':
+          container.innerHTML = renderAchievementsView();
+          break;
+        case 'analytics':
+          container.innerHTML = renderAnalyticsView();
+          setTimeout(renderAnalyticsCharts, 30);
+          break;
+        case 'archive':
+          container.innerHTML = renderArchiveView();
+          break;
+        case 'settings':
+          container.innerHTML = renderSettingsView();
+          break;
+        default:
+          container.innerHTML = renderDashboardView();
+      }
+
+      lucide.createIcons();
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      populateYearSelectors();
+      renderNavigation();
+      renderCurrentView();
+    });
+  </script>
+</body>
+</html>
